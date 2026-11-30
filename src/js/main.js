@@ -5,6 +5,8 @@ import { buildWorld } from './world.js';
 import { buildTimeline } from './timeline.js';
 import { LineAudio } from './audio.js';
 import { marksFromRoom } from './blocking.js';
+import { createUI } from './ui.js';
+import { loadEpisode, loadJSON, localTiming, showEpisodePicker } from './episode-loader.js';
 
 const qs = new URLSearchParams(location.search);
 const RENDER_MODE = qs.get('render') === '1';
@@ -12,68 +14,12 @@ const FPS = Number(qs.get('fps') || 30);
 // Active episode: episodes/<id>/ holds scenario.json, audio/, timing.json, render output.
 // Without ?ep= the start overlay becomes an episode picker instead.
 const EP = qs.get('ep');
-
-// Episode picker: lists episodes/<id>/ via the dev server (/api/episodes).
-async function showEpisodePicker() {
-  const overlay = document.getElementById('startOverlay');
-  const card = overlay.querySelector('.card');
-  let episodes = [];
-  let error = '';
-  try {
-    const r = await fetch('/api/episodes');
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    episodes = await r.json();
-  } catch (e) {
-    error = 'دریافت فهرست قسمت‌ها ممکن نشد — سرور را با Run.bat یا tools/serve.js اجرا کنید.';
-  }
-  const items = episodes.map((ep) =>
-    '<li><a href="index.html?ep=' + encodeURIComponent(ep.id) + '">' +
-    '<span class="ep-title">' + escapeHtml(ep.title) + '</span>' +
-    (ep.subtitle ? '<span class="ep-sub">' + escapeHtml(ep.subtitle) + '</span>' : '') +
-    '</a></li>'
-  ).join('');
-  card.innerHTML =
-    '<h1>انتخاب قسمت</h1>' +
-    (items
-      ? '<ul class="ep-list">' + items + '</ul>'
-      : '<p>' + (error || 'هیچ قسمتی یافت نشد — یک پوشه در episodes/ بسازید.') + '</p>') +
-    '<a class="ep-mv-link" href="model-view.html">🧊 3D Model View — مشاهده و دیباگ مدل‌ها</a>';
-  overlay.style.display = 'flex';
-}
-
-function escapeHtml(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
+// QA framing override: ?cam=px,py,pz,tx,ty,tz pins the camera for diagnostic
+// stills (applied after the timeline's shot sets, before render, every frame).
+const DIAG_CAM = qs.get('cam') ? qs.get('cam').split(',').map(Number) : null;
 
 // Output format: vertical 9:16 (Instagram/TikTok Reels). Change to 16/9 for landscape.
 const ASPECT = 9 / 16;
-
-async function loadJSON(url, required = true) {
-  const r = await fetch(url);
-  if (!r.ok) {
-    if (required) throw new Error('Cannot load ' + url);
-    return null;
-  }
-  return r.json();
-}
-
-// Same estimate formula as tools/compute-timing.js (used only before voices exist).
-function estimateDuration(text) {
-  const clean = text.replace(/[\u064B-\u0652\u0670]/g, '');
-  return Math.min(40, Math.max(2.2, Math.round(((clean.length / 14) + 0.9) * 10) / 10));
-}
-
-function localTiming(scenario) {
-  let t = 1.4;
-  const GAP = 0.45;
-  const lines = scenario.lines.map((L) => {
-    const dur = estimateDuration(L.tts);
-    const row = { id: L.id, speaker: L.speaker, start: +t.toFixed(2), end: +(t + dur).toFixed(2), duration: dur, source: 'estimated' };
-    t += dur + GAP + (L.settleAfter || 0);
-    return row;
-  });
-  return { fps: 30, total: +(t - GAP + 7.5).toFixed(2), lines };
-}
 
 function fitCanvas(renderer, camera) {
   const canvas = document.getElementById('scene');
@@ -94,19 +40,6 @@ function fitCanvas(renderer, camera) {
   camera.updateProjectionMatrix();
 }
 
-// Merge multiple library/props/<pack>.json packs into one propsDef.
-// Array-valued keys (foods, …) concatenate; object values shallow-merge.
-function mergeProps(packs) {
-  const out = {};
-  for (const pack of packs) {
-    for (const [k, v] of Object.entries(pack)) {
-      if (Array.isArray(v) && Array.isArray(out[k])) out[k] = out[k].concat(v);
-      else if (v && typeof v === 'object' && !Array.isArray(v) && out[k] && typeof out[k] === 'object' && !Array.isArray(out[k])) Object.assign(out[k], v);
-      else out[k] = v;
-    }
-  }
-  return out;
-}
 
 async function boot() {
   if (!EP) {
@@ -114,18 +47,9 @@ async function boot() {
     await showEpisodePicker();
     return;
   }
-  const EP_URL = '../episodes/' + EP;
-  const scenario = await loadJSON(EP_URL + '/scenario.json');
-  // Cast, room and prop packs are declared by the episode manifest, loaded
-  // from the shared library so every episode reuses the same definitions.
-  const [roomDef, ...charDefs] = await Promise.all([
-    loadJSON('../library/room/' + scenario.location + '.json'),
-    ...scenario.characters.map((id) => loadJSON('../library/characters/' + id + '.json')),
-  ]);
-  const charById = Object.fromEntries(charDefs.map((d) => [d.id, d]));
-  const propPacks = await Promise.all(
-    (scenario.props || ['explainer-props']).map((id) => loadJSON('../library/props/' + id + '.json')));
-  const propsDef = mergeProps(propPacks);
+  const episode = await loadEpisode(EP);
+  const { baseUrl: EP_URL, scenario, roomDef, charById, propsDef } = episode;
+  document.body.dataset.episode = scenario.id;
   document.title = scenario.title + ' — انیمیشن وکسل';
   document.getElementById('ovTitle').textContent = scenario.title;
   document.getElementById('ovSub').textContent = scenario.subtitle + ' — انیمیشن وکسل';
@@ -215,6 +139,10 @@ async function boot() {
     if (m) rig.char.group.position.set(m.x, 0, m.z);
     if (init.face && marks[init.face]) rig.setFacing(marks[init.face].x, marks[init.face].z);
     if (init.sit) rig.anim.sit = true;
+    // configured-pose carriers (e.g. baby 'sit'/'held' on its parent) — the pose
+    // preset drives attachment; insert-room episodes re-derive this per frame.
+    if (init.pose) rig.anim.pose = init.pose;
+    if (init.parent && rigs[init.parent]) rig.anim.carrier = rigs[init.parent];
   }
 
   // ---- timing (measured when audio exists, estimates otherwise) ----
@@ -231,59 +159,10 @@ async function boot() {
     li.textContent = item;
     ul.appendChild(li);
   }
-  document.getElementById('endNote').textContent = scenario.endCard.note;
+  document.getElementById('endNote').textContent = scenario.endCard.note || '';
 
   // ---- UI ----
-  // Subtitle box color comes from library/characters/<id>.json → subtitleColor
-  // (falling back to the CSS [data-speaker] rules when a character lacks one)
-  const ui = {
-    showSubtitle(speakerId, text) {
-      const box = document.getElementById('subtitleBox');
-      const sub = document.getElementById('subtitle');
-      if (!text) { box.classList.remove('on'); return; }
-      const def = charById[speakerId];
-      box.dataset.speaker = speakerId;
-      sub.style.background = def && def.subtitleColor ? def.subtitleColor : '';
-      sub.textContent = text;
-      box.classList.add('on');
-    },
-    showEndCard(on) {
-      // opacity handled by the timeline tween; this guarantees content state
-    },
-    // Full-frame effect cards (danger / infant / dose). kind=null hides all.
-    showCard(kind, cfg) {
-      document.querySelectorAll('.fx-card').forEach((el) => el.classList.remove('on'));
-      if (!kind) return;
-      const el = document.getElementById(kind + 'Card');
-      if (!el) return;
-      if (kind === 'danger' && cfg) {
-        el.querySelector('#dangerTitle').textContent = cfg.title;
-        el.querySelector('#dangerNote').textContent = cfg.note || '';
-        const ul = el.querySelector('#dangerItems');
-        ul.innerHTML = '';
-        cfg.items.forEach((it) => {
-          const li = document.createElement('li');
-          const ic = document.createElement('span');
-          ic.className = 'ic';
-          ic.textContent = it.icon;
-          li.appendChild(ic);
-          li.appendChild(document.createTextNode(it.text));
-          ul.appendChild(li);
-        });
-      } else if (kind === 'infant' && cfg) {
-        el.querySelector('#infantIcon').textContent = cfg.icon || '👶';
-        el.querySelector('#infantTitle').textContent = cfg.title;
-        el.querySelector('#infantText').textContent = cfg.text;
-      } else if (kind === 'dose' && cfg) {
-        el.querySelector('#doseText').textContent = cfg.text;
-      }
-      el.classList.add('on');
-    },
-    revealCardItem(i) {
-      const li = document.querySelectorAll('#dangerItems li')[i];
-      if (li) li.classList.add('shown');
-    },
-  };
+  const ui = createUI(charById, scenario);
 
   const overlay = document.getElementById('startOverlay');
   const btnPlay = document.getElementById('btnPlay');
@@ -335,6 +214,11 @@ async function boot() {
     );
     camera.lookAt(cam.target.tx, cam.target.ty, cam.target.tz);
     camera.rotation.z += Math.sin(t * 0.6) * 0.005;
+    if (DIAG_CAM && DIAG_CAM.length === 6 && DIAG_CAM.every(Number.isFinite)) {
+      camera.position.set(DIAG_CAM[0], DIAG_CAM[1], DIAG_CAM[2]);
+      camera.lookAt(DIAG_CAM[3], DIAG_CAM[4], DIAG_CAM[5]);
+      camera.rotation.z = 0;
+    }
     if (!RENDER_MODE) timeLabel.textContent = t.toFixed(1) + 's / ' + timing.total.toFixed(1) + 's';
   }
 

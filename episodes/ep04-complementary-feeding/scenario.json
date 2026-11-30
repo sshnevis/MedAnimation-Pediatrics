@@ -1,0 +1,858 @@
+{
+  "id": "ep04-complementary-feeding",
+  "title": "شروع غذای کمکی",
+  "subtitle": "از شیر مادر تا سفره‌ی خانواده",
+  "language": "fa",
+  "location": "pediatric-visit-room-ep04",
+  "characters": [
+    "doctor",
+    "mother",
+    "father",
+    "baby"
+  ],
+  "props": [
+    "feeding-props"
+  ],
+  "speakers": {
+    "doctor": {
+      "label": "دکتر",
+      "character": "doctor",
+      "subtitleColor": "rgba(21, 74, 138, 0.88)"
+    },
+    "mother": {
+      "label": "مادر",
+      "character": "mother",
+      "subtitleColor": "rgba(70, 74, 80, 0.88)"
+    },
+    "father": {
+      "label": "پدر",
+      "character": "father",
+      "subtitleColor": "rgba(166, 73, 12, 0.88)"
+    },
+    "narrator": {
+      "label": "راوی",
+      "character": null,
+      "voice": "doctor",
+      "subtitleColor": "rgba(100, 48, 145, 0.88)"
+    }
+  },
+  "hooks": {
+    "intro": {
+      "duration": 0.5,
+      "kicker": "این قسمت",
+      "title": "شروع غذای کمکی",
+      "frame": 330,
+      "frameAt": 0.42
+    },
+    "outro": {
+      "duration": 1,
+      "title": "ادامه دارد",
+      "frameAt": 0.42
+    }
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "mother",
+      "display": "سلام آقای دکتر! پسر ما شش‌ماهه شده! دیگه وقتی ما غذا می‌خوریم، چشماش فقط دنبال قاشق و چنگاله! می‌خوایم غذای کمکی رو شروع کنیم.",
+      "tts": "سَلام آقای دُکتر! پِسَرِ ما شِش‌ماهه شده! دیگه وقتی ما غذا می‌خوریم، چِشماش فقط دنبالِ قاشق و چنگاله! می‌خوایم غذای کُمکی رو شروع کنیم.",
+      "camera": "wide-establishing",
+      "action": "Opening: family already seated, baby sits upright on the mother's lap (new sit pose, head steady), father beside them. No walk-in."
+    },
+    {
+      "id": "L02",
+      "speaker": "doctor",
+      "display": "سلام! چه عالی! ولی قبل از شروع، باید ببینیم کوچولومون آمادگی غذا خوردن رو داره یا نه.",
+      "tts": "سَلام! چه عالی! ولی قبل از شروع، باید ببینیم کوچولومون آمادگیِ غذا خوردن رو داره یا نه.",
+      "camera": "medium-doctor",
+      "action": "Warm greeting; open palm."
+    },
+    {
+      "id": "L03",
+      "speaker": "doctor",
+      "display": "می‌تونه با کمک شما صاف بشینه و سرش رو خوب نگه داره؟",
+      "tts": "می‌تونه با کُمَکِ شما صاف بشینه و سَرش رو خوب نگه داره؟",
+      "camera": "close-baby",
+      "action": "Head-and-shoulders of the seated baby on the lap; head steady — the head-hold readiness question."
+    },
+    {
+      "id": "L04",
+      "speaker": "father",
+      "display": "بله دکتر! حتی وقتی غذا می‌خوریم، دستش رو دراز می‌کنه که قاشق رو بگیره!",
+      "tts": "بَله دُکتر! حتی وقتی غذا می‌خوریم، دستش رو دراز می‌کنه که قاشق رو بگیره!",
+      "camera": "medium-family",
+      "action": "Father proud; small reach gesture toward the spoon."
+    },
+    {
+      "id": "L05",
+      "speaker": "doctor",
+      "display": "خیلی خوبه! وقتی کودک به غذا علاقه نشون می‌ده، اشیا رو به سمت دهنش می‌بره، با کمک می‌تونه صاف بشینه و غذا رو به‌جای بیرون دادن با زبون، قورت می‌ده، یعنی از نظر تکاملی نشونه‌های آمادگی رو داره.",
+      "tts": "خیلی خوبه! وقتی کودک به غذا علاقه نشون می‌ده، اشیا رو به سمت دهنش می‌بره، با کُمَک می‌تونه صاف بشینه و غذا رو به‌جای بیرون دادن با زبون، قورت می‌ده، یعنی از نظر تکاملی نشونه‌های آمادگی رو داره.",
+      "camera": "medium-doctor",
+      "action": "Doctor counts readiness signs on fingers (sit / interest / mouth / swallow)."
+    },
+    {
+      "id": "L06",
+      "speaker": "mother",
+      "display": "پس می‌تونستیم از چهارماهگی شروع کنیم؟ آخه مامان‌بزرگ می‌گه بچه درشت شده و شب‌ها گرسنه می‌شه!",
+      "tts": "پس می‌تونستیم از چهارماهگی شروع کنیم؟ آخه مامان‌بزرگ می‌گه بچه درشت شده و شب‌ها گرسنه می‌شه!",
+      "camera": "medium-family",
+      "action": "Mother asks about grandma's early-start claim."
+    },
+    {
+      "id": "L07",
+      "speaker": "doctor",
+      "display": "نه عزیزم! درشت بودن یا بیدار شدن شبانه، دلیل شروع غذای کمکی نیست. توصیه‌ی اصلی اینه که تا پایان شش‌ماهگی، شیر مادر به‌تنهایی تغذیه‌ی کودک باشه و از حدود شش‌ماهگی، غذای کمکی رو در کنار شیر شروع کنیم.",
+      "tts": "نَه عزیزم! درشت بودن یا بیدار شدن شبانه، دلیل شروع غذای کمکی نیست. توصیه‌ی اصلی اینه که تا پایان شِش‌ماهگی، شیر مادر به‌تنهایی تغذیه‌ی کودک باشه و از حدود شِش‌ماهگی، غذای کمکی رو در کنار شیر شروع کنیم.",
+      "camera": "medium-doctor",
+      "action": "Key correction — gentle but firm; weight and night-waking are NOT readiness criteria."
+    },
+    {
+      "id": "L08",
+      "speaker": "doctor",
+      "display": "شروع زودهنگام یا دیرهنگام غذای کمکی می‌تونه مشکل‌ساز باشه؛ چون کودک از این سن به بعد به انرژی و مواد مغذی بیشتری، مخصوصا آهن، نیاز داره.",
+      "tts": "شروع زودهنگام یا دیرهنگامِ غذای کمکی می‌تونه مشکل‌ساز باشه؛ چون کودک از این سن به بعد به انرژی و مواد مغذی بیشتری، مخصوصاً آهن، نیاز داره.",
+      "camera": "medium-doctor-2",
+      "action": "Early/late-start risks; emphasize «آهن»."
+    },
+    {
+      "id": "L09",
+      "speaker": "father",
+      "display": "خب دکتر! بالاخره اولین غذا چی بدیم؟ فرنی؟ حریره؟ میوه؟",
+      "tts": "خب دُکتر! بالاخره اولین غذا چی بدیم؟ فرنی؟ حریره؟ میوه؟",
+      "camera": "medium-family",
+      "action": "Scene 2 opens; father leans in with the first-food question."
+    },
+    {
+      "id": "L10",
+      "speaker": "doctor",
+      "display": "انتخاب‌های مختلفی داریم؛ ولی یه نکته خیلی مهمه: از همون اول باید به فکر آهن بدن کودک باشیم.",
+      "tts": "انتخاب‌های مختلفی داریم؛ ولی یه نکته خیلی مهمه: از همون اول باید به فکر آهنِ بدن کودک باشیم.",
+      "camera": "medium-doctor",
+      "action": "feedingTray flag: the tray pops onto the low feeding table and stays visible to the end.",
+      "feedingTray": {
+        "tray": true
+      }
+    },
+    {
+      "id": "L11",
+      "speaker": "doctor",
+      "display": "گوشت کاملا پخته و له‌شده، تخم‌مرغ کاملا پخته، حبوبات خوب‌پخته و له‌شده، غلات غنی‌شده با آهن، در کنار میوه‌ها و سبزیجات نرم، انتخاب‌های خوبی هستن.",
+      "tts": "گوشتِ کاملاً پخته و له‌شده، تخم‌مرغِ کاملاً پخته، حبوباتِ خوب‌پخته و له‌شده، غلات غنی‌شده با آهن، در کنار میوه‌ها و سبزیجاتِ نرم، انتخاب‌های خوبی هستن.",
+      "camera": "close-tray",
+      "action": "close-tray; five bowls pop sequentially with textSprite labels (گوشت، تخم‌مرغ، حبوبات و غلات، موز، هویج).",
+      "feedingTray": {
+        "bowls": true,
+        "fractions": [
+          0.06,
+          0.24,
+          0.42,
+          0.6,
+          0.78
+        ]
+      }
+    },
+    {
+      "id": "L12",
+      "speaker": "mother",
+      "display": "یعنی تخم‌مرغ هم از همون اول می‌تونم بدم؟",
+      "tts": "یعنی تخم‌مرغ هم از همون اول می‌تونم بدم؟",
+      "camera": "medium-family",
+      "action": "Egg question; the egg bowl pulses."
+    },
+    {
+      "id": "L13",
+      "speaker": "doctor",
+      "display": "بله! تخم‌مرغ کاملا پخته رو می‌تونید از شروع غذای کمکی معرفی کنید. مواد غذایی حساسیت‌زا مثل تخم‌مرغ و بادام‌زمینی هم نباید بی‌دلیل به تأخیر بیفتن. البته بادام‌زمینی باید به شکل پودر یا کره‌ی کاملا رقیق‌شده و ایمن باشه؛ نه به شکل دونه‌ی کامل.",
+      "tts": "بَله! تخم‌مرغِ کاملاً پخته رو می‌تونید از شروع غذای کمکی معرفی کنید. مواد غذایی حساسیت‌زا مثل تخم‌مرغ و بادام‌زمینی هم نباید بی‌دلیل به تأخیر بیفتن. البته بادام‌زمینی باید به شکل پودر یا کره‌ی کاملاً رقیق‌شده و ایمن باشه؛ نه به شکل دونه‌ی کامل.",
+      "camera": "close-doctor",
+      "action": "Allergen intro. MEDICAL SAFETY: peanut is dialogue-only (powder/thinned cream) — never rendered whole."
+    },
+    {
+      "id": "L14",
+      "speaker": "father",
+      "display": "مقدارش چقدر باشه؟",
+      "tts": "مقدارش چقدر باشه؟",
+      "camera": "close-father",
+      "action": "Father asks about quantity."
+    },
+    {
+      "id": "L15",
+      "speaker": "doctor",
+      "display": "اول با دو تا سه قاشق غذاخوری شروع کنید. کم‌کم، با توجه به اشتهای کودک، مقدار و تعداد وعده‌ها رو بیشتر کنید. در شش تا هشت‌ماهگی معمولا دو تا سه وعده‌ی غذای کمکی در روز داریم.",
+      "tts": "اول با دو تا سه قاشق غذاخوری شروع کنید. کم‌کم، با توجه به اشتهای کودک، مقدار و تعداد وعده‌ها رو بیشتر کنید. در شش تا هشت‌ماهگی معمولاً دو تا سه وعده‌ی غذای کمکی در روز داریم.",
+      "camera": "medium-doctor",
+      "action": "«۲–۳ قاشق» beat; doctor holds up two then three fingers."
+    },
+    {
+      "id": "L16",
+      "speaker": "mother",
+      "display": "پس اول شیر بدم، بعد غذا؟",
+      "tts": "پس اول شیر بدم، بعد غذا؟",
+      "camera": "medium-family",
+      "action": "Milk-first question."
+    },
+    {
+      "id": "L17",
+      "speaker": "doctor",
+      "display": "شیر مادر همچنان باید به‌صورت مکرر و بر اساس تقاضای کودک ادامه پیدا کنه. می‌تونید غذا رو زمانی بدید که نه خیلی گرسنه باشه و نه خیلی سیر؛ مهم اینه که شیر مادر حذف نشه و غذای کمکی هم به‌اندازه‌ی کافی جدی گرفته بشه.",
+      "tts": "شیر مادر همچنان باید به‌صورت مکرر و بر اساس تقاضای کودک ادامه پیدا کنه. می‌تونید غذا رو زمانی بدید که نه خیلی گرسنه باشه و نه خیلی سیر؛ مهم اینه که شیر مادر حذف نشه و غذای کمکی هم به‌اندازه‌ی کافی جدی گرفته بشه.",
+      "camera": "medium-doctor-2",
+      "action": "Milk stays the base; not-too-hungry / not-too-full window."
+    },
+    {
+      "id": "L18",
+      "speaker": "mother",
+      "display": "یعنی هر روز یه غذای جدید بدم؟",
+      "tts": "یعنی هر روز یه غذای جدید بدم؟",
+      "camera": "medium-family",
+      "action": "Setup for the 3–5 day rule."
+    },
+    {
+      "id": "L19",
+      "speaker": "doctor",
+      "display": "بهتره غذاهای تک‌ماده‌ای رو یکی‌یکی معرفی کنید و بین غذاهای جدید سه تا پنج روز فاصله بذارید تا اگه واکنشی اتفاق افتاد، راحت‌تر متوجه بشیم مربوط به کدوم غذا بوده.",
+      "tts": "بهتره غذاهای تک‌ماده‌ای رو یکی‌یکی معرفی کنید و بین غذاهای جدید سه تا پنج روز فاصله بذارید تا اگه واکنشی اتفاق افتاد، راحت‌تر متوجه بشیم مربوط به کدوم غذا بوده.",
+      "camera": "medium-doctor",
+      "action": "infantCard (calendar 📅 «۳ تا ۵ روز فاصله»).",
+      "infantCard": {
+        "icon": "📅",
+        "title": "۳ تا ۵ روز فاصله",
+        "text": "بین معرفی دو غذای جدید"
+      }
+    },
+    {
+      "id": "L20",
+      "speaker": "mother",
+      "display": "اگه یه غذایی رو دوست نداشت چی؟",
+      "tts": "اگه یه غذایی رو دوست نداشت چی؟",
+      "camera": "medium-family",
+      "action": "Refusal question."
+    },
+    {
+      "id": "L21",
+      "speaker": "doctor",
+      "display": "اصلا اصرار نکنید! چند روز بعد دوباره امتحانش کنید. گاهی کودک برای پذیرفتن یه غذای جدید به ده تا پانزده بار تجربه نیاز داره.",
+      "tts": "اصلاً اصرار نکنید! چند روز بعد دوباره امتحانش کنید. گاهی کودک برای پذیرفتن یه غذای جدید به ده تا پانزده بار تجربه نیاز داره.",
+      "camera": "medium-doctor-2",
+      "action": "No pressure; retry a rejected food up to 10–15 times."
+    },
+    {
+      "id": "L22",
+      "speaker": "doctor",
+      "display": "یه نکته‌ی دیگه هم یادتون باشه؛ از زمانی که غذای کمکی شروع می‌شه، می‌تونید آب سالم یا آب جوشیده‌سردشده رو هم در مقدار کم و با فنجون بهش بدید. آبمیوه و نوشیدنی شیرین لازم نداره.",
+      "tts": "یه نکته‌ی دیگه هم یادتون باشه؛ از زمانی که غذای کمکی شروع می‌شه، می‌تونید آب سالم یا آب جوشیده‌سردشده رو هم در مقدار کم و با فنجون بهش بدید. آبمیوه و نوشیدنی شیرین لازم نداره.",
+      "camera": "medium-doctor",
+      "action": "Water in a cup from solids onward; no juice or sugary drinks presented positively."
+    },
+    {
+      "id": "L23",
+      "speaker": "father",
+      "display": "دکتر! توی فضای مجازی هر کسی یه چیزی می‌گه! یکی می‌گه فقط با قاشق غذا بده، یکی می‌گه از همون اول خودش باید غذا بخوره!",
+      "tts": "دُکتر! توی فضای مجازی هر کسی یه چیزی می‌گه! یکی می‌گه فقط با قاشق غذا بده، یکی می‌گه از همون اول خودش باید غذا بخوره!",
+      "camera": "medium-family",
+      "action": "Scene 3 opens; father gestures online-advice confusion."
+    },
+    {
+      "id": "L24",
+      "speaker": "doctor",
+      "display": "ببینید، سه روش کلی داریم.",
+      "tts": "ببینید، سه روش کلی داریم.",
+      "camera": "medium-doctor",
+      "action": "methodsCard shows (three columns, none highlighted yet).",
+      "methodsCard": {
+        "title": "سه روش شروع غذای جامد",
+        "columns": [
+          {
+            "icon": "🥄",
+            "title": "قاشقی (سنتی)",
+            "text": "غذای له‌شده را والدین با قاشق می‌دهند"
+          },
+          {
+            "icon": "✋",
+            "title": "غذای انگشتی",
+            "text": "خودِ کودک تکه‌های نرم را برمی‌دارد"
+          },
+          {
+            "icon": "🥄✋",
+            "title": "ترکیبی",
+            "text": "هم قاشق، هم خودخوری",
+            "recommended": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "L25",
+      "speaker": "doctor",
+      "display": "روش اول، روش سنتیه؛ یعنی غذا رو له می‌کنیم و با قاشق به کودک می‌دیم.",
+      "tts": "روش اول، روش سنتیه؛ یعنی غذا رو له می‌کنیم و با قاشق به کودک می‌دیم.",
+      "camera": "medium-doctor",
+      "action": "Card column 1 highlights: قاشقی (سنتی).",
+      "methodsCard": {
+        "highlight": 0
+      }
+    },
+    {
+      "id": "L26",
+      "speaker": "doctor",
+      "display": "روش دوم، تغذیه‌ی هدایت‌شده توسط کودکه؛ یعنی غذاهای انگشتی نرم و ایمن در اختیارش می‌ذاریم تا خودش غذا خوردن رو تجربه کنه.",
+      "tts": "روش دوم، تغذیه‌ی هدایت‌شده توسط کودکه؛ یعنی غذاهای انگشتیِ نرم و ایمن در اختیارش می‌ذاریم تا خودش غذا خوردن رو تجربه کنه.",
+      "camera": "medium-doctor",
+      "action": "Card column 2 highlights: غذای انگشتی (BLW).",
+      "methodsCard": {
+        "highlight": 1
+      }
+    },
+    {
+      "id": "L27",
+      "speaker": "doctor",
+      "display": "روش سوم هم روش ترکیبیه؛ یعنی هم از قاشق استفاده می‌کنیم و هم به کودک فرصت می‌دیم خودش غذا رو با دست برداره و بخوره.",
+      "tts": "روش سوم هم روش ترکیبیه؛ یعنی هم از قاشق استفاده می‌کنیم و هم به کودک فرصت می‌دیم خودش غذا رو با دست برداره و بخوره.",
+      "camera": "medium-doctor",
+      "action": "Card column 3 highlights: ترکیبی (recommended). Baby does a happy arm-raise wiggle (self-feeding beat, no props).",
+      "methodsCard": {
+        "highlight": 2,
+        "babySelfFeed": true
+      }
+    },
+    {
+      "id": "L28",
+      "speaker": "mother",
+      "display": "پس روش ترکیبی بهتره؟",
+      "tts": "پس روش ترکیبی بهتره؟",
+      "camera": "medium-family",
+      "action": "Mother confirms the combination method.",
+      "methodsCard": {
+        "heldOpen": true
+      }
+    },
+    {
+      "id": "L29",
+      "speaker": "doctor",
+      "display": "برای خیلی از خانواده‌ها روش ترکیبی انتخاب کاربردی‌ایه؛ چون هم می‌تونیم غذای مغذی و غنی از آهن به کودک بدیم، هم فرصت تمرین استقلال و مهارت غذا خوردن رو براش فراهم کنیم.",
+      "tts": "برای خیلی از خانواده‌ها روش ترکیبی انتخاب کاربردی‌ایه؛ چون هم می‌تونیم غذای مغذی و غنی از آهن به کودک بدیم، هم فرصت تمرینِ استقلال و مهارت غذا خوردن رو براش فراهم کنیم.",
+      "camera": "medium-doctor-2",
+      "action": "Combination recommended; card hides at line end.",
+      "methodsCard": {
+        "heldOpen": true
+      }
+    },
+    {
+      "id": "L30",
+      "speaker": "father",
+      "display": "فقط من از خفگی خیلی می‌ترسم! می‌ترسم غذا توی گلوش بپره!",
+      "tts": "فقط من از خفگی خیلی می‌ترسم! می‌ترسم غذا توی گلوش بپره!",
+      "camera": "close-father",
+      "action": "Choking worry — treat respectfully, never mock."
+    },
+    {
+      "id": "L31",
+      "speaker": "doctor",
+      "display": "نگرانی‌تون قابل درکه. فقط چند تا قانون مهم رو همیشه رعایت کنید:",
+      "tts": "نگرانی‌تون قابل درکه. فقط چند تا قانون مهم رو همیشه رعایت کنید:",
+      "camera": "medium-doctor",
+      "action": "Empathy, then the safety rules list."
+    },
+    {
+      "id": "L32",
+      "speaker": "doctor",
+      "display": "اول اینکه کودک باید موقع غذا خوردن صاف و نشسته باشه؛ نه خوابیده، نه در حال راه رفتن و بازی.",
+      "tts": "اول اینکه کودک باید موقع غذا خوردن صاف و نشسته باشه؛ نه خوابیده، نه در حال راه رفتن و بازی.",
+      "camera": "medium-doctor",
+      "action": "Rule 1: always upright and seated while eating; the lap baby is the live example."
+    },
+    {
+      "id": "L33",
+      "speaker": "doctor",
+      "display": "دوم اینکه هیچ‌وقت موقع غذا خوردن تنهاش نذارید.",
+      "tts": "دوم اینکه هیچ‌وقت موقع غذا خوردن تنهاش نذارید.",
+      "camera": "medium-doctor-2",
+      "action": "Rule 2: never leave the child alone while eating."
+    },
+    {
+      "id": "L34",
+      "speaker": "doctor",
+      "display": "سوم اینکه غذا باید متناسب با سن و مهارت جویدنش آماده بشه. آجیل کامل، انگور و گیلاس درسته، هویج خام، تکه‌های سفت سیب، کشمش و آب‌نبات می‌تونن باعث خفگی بشن.",
+      "tts": "سوم اینکه غذا باید متناسب با سن و مهارت جویدنش آماده بشه. آجیل کامل، انگور و گیلاس درسته، هویج خام، تکه‌های سفت سیب، کشمش و آب‌نبات می‌تونن باعث خفگی بشن.",
+      "camera": "medium-doctor",
+      "action": "Rule 3: age-appropriate textures + infantCard (choking ⚠️, hazards as crossed-out card graphics only — no real hazard props).",
+      "infantCard": {
+        "icon": "⚠️",
+        "title": "خطر خفگی",
+        "text": "آجیل کامل · انگور درسته · هویج خام · آب‌نبات"
+      }
+    },
+    {
+      "id": "L35",
+      "speaker": "doctor",
+      "display": "انگور و گیلاس باید از طول به چهار قسمت تقسیم بشن و آجیل هم فقط به شکل پودر نرم یا کره‌ی کاملا رقیق‌شده و مخلوط با غذا استفاده بشه.",
+      "tts": "انگور و گیلاس باید از طول به چهار قسمت تقسیم بشن و آجیل هم فقط به شکل پودر نرم یا کره‌ی کاملاً رقیق‌شده و مخلوط با غذا استفاده بشه.",
+      "camera": "medium-doctor-2",
+      "action": "Safe prep: grapes/cherries quartered lengthwise, nuts only as powder or thinned cream."
+    },
+    {
+      "id": "L36",
+      "speaker": "mother",
+      "display": "دکتر! مامانم می‌گه یه ذره عسل بریزم توی فرنی که هم خوشمزه بشه، هم قوی‌تر بشه!",
+      "tts": "دُکتر! مامانم می‌گه یه ذره عسل بریزم توی فرنی که هم خوشمزه بشه، هم قوی‌تر بشه!",
+      "camera": "medium-family",
+      "action": "Scene 4 opens; grandma's honey claim."
+    },
+    {
+      "id": "L37",
+      "speaker": "doctor",
+      "display": "نه، اصلا! عسل تا قبل از یک‌سالگی ممنوعه؛ چون ممکنه باعث بیماری خطرناکی به اسم بوتولیسم نوزادی بشه.",
+      "tts": "نه، اصلاً! عسل تا قبل از یک‌سالگی ممنوعه؛ چون ممکنه باعث بیماری خطرناکی به اسم بوتولیسم نوزادی بشه.",
+      "camera": "close-doctor",
+      "action": "forbiddenCard shows «تا یک‌سالگی ممنوع»; honey tile stamps red ✕ (botulism).",
+      "forbiddenCard": {
+        "title": "تا یک‌سالگی ممنوع",
+        "note": "شیر گاو فقط برای پخت‌وپز اشکالی ندارد",
+        "items": [
+          {
+            "icon": "🍯",
+            "text": "عسل — خطر بوتولیسم"
+          },
+          {
+            "icon": "🧂",
+            "text": "نمک"
+          },
+          {
+            "icon": "🍬",
+            "text": "شکر"
+          },
+          {
+            "icon": "🥛",
+            "text": "شیر گاو به‌جای نوشیدنی اصلی"
+          },
+          {
+            "icon": "☕",
+            "text": "چای، قهوه و نوشیدنی شیرین"
+          },
+          {
+            "icon": "🍟",
+            "text": "پفک، چیپس و سوسیس‌کالباس"
+          }
+        ],
+        "fractions": [
+          0.1,
+          0.3,
+          0.38,
+          0.48,
+          0.62,
+          0.85
+        ]
+      }
+    },
+    {
+      "id": "L38",
+      "speaker": "doctor",
+      "display": "نمک و شکر اضافه هم به غذای کودک نزنید. شیر گاو هم تا قبل از یک‌سالگی نباید نوشیدنی اصلیش باشه؛ البته مقدار کمی از اون می‌تونه داخل غذا و برای پخت‌وپز استفاده بشه.",
+      "tts": "نمک و شکر اضافه هم به غذای کودک نزنید. شیر گاو هم تا قبل از یک‌سالگی نباید نوشیدنی اصلیش باشه؛ البته مقدار کمی از اون می‌تونه داخل غذا و برای پخت‌وپز استفاده بشه.",
+      "camera": "close-doctor",
+      "action": "Salt, sugar, cow-milk tiles stamp in sync; card note keeps «شیر گاو فقط برای پخت‌وپز» nuance.",
+      "forbiddenCard": {
+        "heldOpen": true
+      }
+    },
+    {
+      "id": "L39",
+      "speaker": "father",
+      "display": "پس چیپس و پفک و سوسیس و کالباس هم فعلا تعطیل؟",
+      "tts": "پس چیپس و پفک و سوسیس و کالباس هم فعلاً تعطیل؟",
+      "camera": "close-father",
+      "action": "Chips/puff/sausage tile stamps.",
+      "forbiddenCard": {
+        "heldOpen": true
+      }
+    },
+    {
+      "id": "L40",
+      "speaker": "doctor",
+      "display": "دقیقا! چای، قهوه، نوشیدنی‌های شیرین، چیپس و پفک و غذاهای فرآوری‌شده هم جایی توی برنامه‌ی غذایی کودک ندارن.",
+      "tts": "دقیقاً! چای، قهوه، نوشیدنی‌های شیرین، چیپس و پفک و غذاهای فرآوری‌شده هم جایی توی برنامه‌ی غذایی کودک ندارن.",
+      "camera": "medium-doctor-2",
+      "action": "Tea/coffee/sweet-drinks tile stamps; card hides at line end.",
+      "forbiddenCard": {
+        "heldOpen": true
+      }
+    },
+    {
+      "id": "L41",
+      "speaker": "mother",
+      "display": "پس از یک‌سالگی می‌تونه غذای خودمون رو بخوره؟",
+      "tts": "پس از یک‌سالگی می‌تونه غذای خودمون رو بخوره؟",
+      "camera": "medium-family",
+      "action": "Family-food question."
+    },
+    {
+      "id": "L42",
+      "speaker": "doctor",
+      "display": "بله! از حدود یک‌سالگی به‌تدریج به غذای خانواده ملحق می‌شه؛ البته غذای سالم، نرم و متناسب با توانایی جویدنش، بدون نمک و شکر اضافه.",
+      "tts": "بَله! از حدود یک‌سالگی به‌تدریج به غذای خانواده ملحق می‌شه؛ البته غذای سالم، نرم و متناسب با توانایی جویدنش، بدون نمک و شکر اضافه.",
+      "camera": "medium-doctor",
+      "action": "Family table from about 12 months, still no added salt or sugar."
+    },
+    {
+      "id": "L43",
+      "speaker": "mother",
+      "display": "شیر مادر رو تا کی ادامه بدم؟",
+      "tts": "شیر مادر رو تا کی ادامه بدم؟",
+      "camera": "medium-family",
+      "action": "Breastfeeding duration question."
+    },
+    {
+      "id": "L44",
+      "speaker": "doctor",
+      "display": "شیردهی رو تا دو سالگی و حتی بیشتر ادامه بدید. غذای کمکی به‌تدریج اهمیت بیشتری پیدا می‌کنه، ولی شیر مادر همچنان ارزش غذایی و ایمنی خودش رو داره.",
+      "tts": "شیردهی رو تا دو سالگی و حتی بیشتر ادامه بدید. غذای کمکی به‌تدریج اهمیت بیشتری پیدا می‌کنه، ولی شیر مادر همچنان ارزش غذایی و ایمنی خودش رو داره.",
+      "camera": "close-doctor",
+      "action": "Breastfeeding to two years and beyond."
+    },
+    {
+      "id": "L45",
+      "speaker": "father",
+      "display": "پس قرارمون این شد: شروع غذا از شش‌ماهگی، آهن کافی، غذاهای جدید یکی‌یکی و بدون عسل و نمک!",
+      "tts": "پس قرارمون این شد: شروع غذا از شِش‌ماهگی، آهن کافی، غذاهای جدید یکی‌یکی و بدون عسل و نمک!",
+      "camera": "medium-family",
+      "action": "Father sums the family contract."
+    },
+    {
+      "id": "L46",
+      "speaker": "doctor",
+      "display": "آفرین! و یادتون نره: شما تصمیم می‌گیرید چه غذایی، چه زمانی و کجا به کودک داده بشه؛ ولی اینکه چقدر بخوره، تا حد زیادی به اشتهای خودش بستگی داره. هیچ‌وقت مجبورش نکنید!",
+      "tts": "آفرین! و یادتون نره: شما تصمیم می‌گیرید چه غذایی، چه زمانی و کجا به کودک داده بشه؛ ولی اینکه چقدر بخوره، تا حد زیادی به اشتهای خودش بستگی داره. هیچ‌وقت مجبورش نکنید!",
+      "camera": "close-doctor",
+      "action": "Division of responsibility — the episode's key behavioral rule; never force-feed."
+    },
+    {
+      "id": "L47",
+      "speaker": "mother",
+      "display": "پس از امروز قراره یه ماجراجویی خوشمزه رو شروع کنیم!",
+      "tts": "پس از امروز قراره یه ماجراجویی خوشمزه رو شروع کنیم!",
+      "camera": "medium-family",
+      "action": "Happy closing beat."
+    },
+    {
+      "id": "L48",
+      "speaker": "doctor",
+      "display": "دقیقا! مهم‌ترین چیز اینه که غذا خوردن برای کوچولومون تبدیل به یه تجربه‌ی لذت‌بخش و سالم بشه.",
+      "tts": "دقیقاً! مهم‌ترین چیز اینه که غذا خوردن برای کوچولومون تبدیل به یه تجربه‌ی لذت‌بخش و سالم بشه.",
+      "camera": "wide-final",
+      "action": "Wide shot; growthTimeline strip rises mid-line (the 12–24m stage stays grayed with «قسمت بعد»).",
+      "growthTimeline": {
+        "title": "مسیر تغذیه‌ی دو سال اول",
+        "stages": [
+          {
+            "icon": "🍼",
+            "title": "تا پایان ماه ششم",
+            "text": "فقط شیر مادر"
+          },
+          {
+            "icon": "🥄",
+            "title": "۶ تا ۱۲ ماهگی",
+            "text": "شیر مادر + غذای کمکی"
+          },
+          {
+            "icon": "🍽️",
+            "title": "۱۲ تا ۲۴ ماهگی",
+            "text": "سفره‌ی خانواده",
+            "grayed": true,
+            "badge": "قسمت بعد"
+          }
+        ],
+        "fractions": [
+          0.45,
+          0.62,
+          0.79
+        ]
+      }
+    },
+    {
+      "id": "L49",
+      "speaker": "narrator",
+      "display": "شروع غذای کمکی را جدی بگیریم شروع غذای کمکی از حدود شش‌ماهگی. غذاهای نرم و غنی از آهن در کنار شیر مادر. معرفی تدریجی غذاهای جدید و توجه به واکنش کودک. بدون عسل، نمک و شکر اضافه. پیشگیری از خفگی و نظارت همیشگی هنگام غذا خوردن. ادامه‌ی شیردهی تا دو سالگی و بیشتر.",
+      "tts": "شروع غذای کمکی را جدّی بگیریم شروع غذای کمکی از حدود شش‌ماهگی. غذاهای نرم و غنی از آهن در کنار شیر مادر. معرفی تدریجی غذاهای جدید و توجه به واکنش کودک. بدون عسل، نمک و شکر اضافه. پیشگیری از خفگی و نظارت همیشگی هنگام غذا خوردن. ادامه‌ی شیردهی تا دو سالگی و بیشتر.",
+      "camera": "wide-final",
+      "action": "Doctor voice reads the exact source end-card heading and six bullets. Narrator is subtitle-only, not a character rig. Full-frame card over wide-final; bullets appear sequentially and remain through the closing hold.",
+      "endCard": {
+        "title": "شروع غذای کمکی را جدّی بگیریم",
+        "items": [
+          "شروع غذای کمکی از حدود شش‌ماهگی.",
+          "غذاهای نرم و غنی از آهن در کنار شیر مادر.",
+          "معرفی تدریجی غذاهای جدید و توجه به واکنش کودک.",
+          "بدون عسل، نمک و شکر اضافه.",
+          "پیشگیری از خفگی و نظارت همیشگی هنگام غذا خوردن.",
+          "ادامه‌ی شیردهی تا دو سالگی و بیشتر."
+        ],
+        "fractions": [
+          0.07,
+          0.21,
+          0.37,
+          0.52,
+          0.68,
+          0.83
+        ]
+      }
+    }
+  ],
+  "staging": {
+    "_comment": "Effect content lives on scenario lines; plan entries activate it. No insert rooms this episode; the narrator end-card bullet reveal runs in timeline.js (gated on the absence of staging.inserts so ep03 keeps its own handler).",
+    "initial": [
+      {
+        "char": "doctor",
+        "at": "doctorSit",
+        "sit": true,
+        "face": "doctorFace"
+      },
+      {
+        "char": "mother",
+        "at": "motherSit",
+        "sit": true,
+        "face": "familyFace"
+      },
+      {
+        "char": "father",
+        "at": "childSit",
+        "sit": true,
+        "face": "familyFace"
+      },
+      {
+        "char": "baby",
+        "pose": "sit",
+        "parent": "mother"
+      }
+    ],
+    "plan": [
+      {
+        "id": "L02",
+        "shot": "medium-doctor"
+      },
+      {
+        "id": "L03",
+        "shot": "close-baby"
+      },
+      {
+        "id": "L04",
+        "shot": "medium-family"
+      },
+      {
+        "id": "L05",
+        "shot": "medium-doctor"
+      },
+      {
+        "id": "L06",
+        "shot": "medium-family"
+      },
+      {
+        "id": "L07",
+        "shot": "medium-doctor"
+      },
+      {
+        "id": "L08",
+        "shot": "medium-doctor-2"
+      },
+      {
+        "id": "L09",
+        "shot": "medium-family"
+      },
+      {
+        "id": "L10",
+        "shot": "medium-doctor",
+        "feedingTray": true
+      },
+      {
+        "id": "L11",
+        "shot": "close-tray",
+        "feedingTray": true
+      },
+      {
+        "id": "L12",
+        "shot": "medium-family"
+      },
+      {
+        "id": "L13",
+        "shot": "close-doctor"
+      },
+      {
+        "id": "L14",
+        "shot": "close-father"
+      },
+      {
+        "id": "L15",
+        "shot": "medium-doctor"
+      },
+      {
+        "id": "L16",
+        "shot": "medium-family"
+      },
+      {
+        "id": "L17",
+        "shot": "medium-doctor-2"
+      },
+      {
+        "id": "L18",
+        "shot": "medium-family"
+      },
+      {
+        "id": "L19",
+        "shot": "medium-doctor",
+        "infantCard": true
+      },
+      {
+        "id": "L20",
+        "shot": "medium-family"
+      },
+      {
+        "id": "L21",
+        "shot": "medium-doctor-2"
+      },
+      {
+        "id": "L22",
+        "shot": "medium-doctor"
+      },
+      {
+        "id": "L23",
+        "shot": "medium-family"
+      },
+      {
+        "id": "L24",
+        "shot": "medium-doctor",
+        "methodsCard": true
+      },
+      {
+        "id": "L25",
+        "shot": "medium-doctor",
+        "methodsCard": true
+      },
+      {
+        "id": "L26",
+        "shot": "medium-doctor",
+        "methodsCard": true
+      },
+      {
+        "id": "L27",
+        "shot": "medium-doctor",
+        "methodsCard": true
+      },
+      {
+        "id": "L28",
+        "shot": "medium-family",
+        "methodsCard": true
+      },
+      {
+        "id": "L29",
+        "shot": "medium-doctor-2",
+        "methodsCard": true
+      },
+      {
+        "id": "L30",
+        "shot": "close-father"
+      },
+      {
+        "id": "L31",
+        "shot": "medium-doctor"
+      },
+      {
+        "id": "L32",
+        "shot": "medium-doctor"
+      },
+      {
+        "id": "L33",
+        "shot": "medium-doctor-2"
+      },
+      {
+        "id": "L34",
+        "shot": "medium-doctor",
+        "infantCard": true
+      },
+      {
+        "id": "L35",
+        "shot": "medium-doctor-2"
+      },
+      {
+        "id": "L36",
+        "shot": "medium-family"
+      },
+      {
+        "id": "L37",
+        "shot": "close-doctor",
+        "forbiddenCard": true
+      },
+      {
+        "id": "L38",
+        "shot": "close-doctor",
+        "forbiddenCard": true
+      },
+      {
+        "id": "L39",
+        "shot": "close-father",
+        "forbiddenCard": true
+      },
+      {
+        "id": "L40",
+        "shot": "medium-doctor-2",
+        "forbiddenCard": true
+      },
+      {
+        "id": "L41",
+        "shot": "medium-family"
+      },
+      {
+        "id": "L42",
+        "shot": "medium-doctor"
+      },
+      {
+        "id": "L43",
+        "shot": "medium-family"
+      },
+      {
+        "id": "L44",
+        "shot": "close-doctor"
+      },
+      {
+        "id": "L45",
+        "shot": "medium-family"
+      },
+      {
+        "id": "L46",
+        "shot": "close-doctor"
+      },
+      {
+        "id": "L47",
+        "shot": "medium-family"
+      },
+      {
+        "id": "L48",
+        "shot": "wide-final",
+        "growthTimeline": true
+      },
+      {
+        "id": "L49",
+        "shot": "wide-final",
+        "endCard": true
+      }
+    ],
+    "ending": {
+      "leadIn": 7.5,
+      "camPush": {
+        "py": 6,
+        "pz": 5,
+        "dur": 6.6
+      },
+      "fadeOut": 0.85
+    }
+  },
+  "endCard": {
+    "title": "شروع غذای کمکی را جدّی بگیریم",
+    "items": [
+      "شروع غذای کمکی از حدود شش‌ماهگی.",
+      "غذاهای نرم و غنی از آهن در کنار شیر مادر.",
+      "معرفی تدریجی غذاهای جدید و توجه به واکنش کودک.",
+      "بدون عسل، نمک و شکر اضافه.",
+      "پیشگیری از خفگی و نظارت همیشگی هنگام غذا خوردن.",
+      "ادامه‌ی شیردهی تا دو سالگی و بیشتر."
+    ]
+  }
+}

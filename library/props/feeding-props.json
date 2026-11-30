@@ -1,0 +1,13 @@
+{
+  "id": "feeding-props",
+  "label": "اجسام غذای کمکی",
+  "description": "Feeding-consult explainer props per scenario/project 4.png: a rimmed tray of five labeled first-food bowls (meat puree, egg, legumes/cereal, banana, carrot) that pops onto the low feeding table. The tray is a teaching prop — it never contains honey, salt, sugar or any forbidden item.",
+  "feedingTray": { "size": [26, 1.2, 11], "color": "#9aa2a8", "rotY": 0, "labelScale": 0.45 },
+  "feedingFoods": [
+    { "id": "meat",    "label": "گوشت",            "colors": { "bowl": "#eceff1", "food": "#a86848" } },
+    { "id": "egg",     "label": "تخم‌مرغ",         "colors": { "bowl": "#eceff1", "food": "#fdf3d0" } },
+    { "id": "cereal",  "label": "حبوبات و غلات",   "colors": { "bowl": "#eceff1", "food": "#e8c98f" } },
+    { "id": "banana",  "label": "موز",             "colors": { "bowl": "#eceff1", "food": "#f5dd7a" } },
+    { "id": "carrot",  "label": "هویج",            "colors": { "bowl": "#eceff1", "food": "#e58e3a" } }
+  ]
+}

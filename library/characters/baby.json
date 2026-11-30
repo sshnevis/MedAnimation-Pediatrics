@@ -1,7 +1,7 @@
 {
   "id": "baby",
   "label": "نوزاد",
-  "description": "Two-month-old infant with a proportionally large head, tiny bare hands and feet, and a pale sage sleepsuit. No walking or voice; sleeps face-up on a firm flat surface.",
+  "description": "Infant with a proportionally large head, tiny bare hands and feet, and a pale sage sleepsuit. No walking or voice. Poses: sits upright on a lap (six-month visit), is held in arms, or sleeps face-up on a firm flat surface.",
   "rig": "infant",
   "scale": 0.62,
   "phase": 2.4,
@@ -28,6 +28,15 @@
     "cheeks": true
   },
   "poses": {
+    "sit": {
+      "carrier": true,
+      "supportArms": true,
+      "offset": [0, 15.2, 6.2],
+      "rotation": [0, 0, 0],
+      "wiggleAmplitude": 0.05,
+      "wiggleFrequency": 6,
+      "happy": true
+    },
     "held": {
       "offset": [0, 20, 6.8],
       "rotation": [-0.35, 0, 1.05],

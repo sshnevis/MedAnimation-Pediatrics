@@ -19,6 +19,7 @@ export function marksFromRoom(roomDef) {
     water: xz('water', [-28, -16]),
     warn: xz('warn', [-16, -18]),
     heart: xz('heart', [2, 16]),
+    feeding: xz('feeding', [8, 3]),
   };
 }
 

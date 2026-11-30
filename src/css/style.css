@@ -205,6 +205,163 @@ canvas#scene {
   font-size: clamp(14px, 2.8vmin, 22px);
 }
 
+/* ---- methods comparison card (ep04: three feeding approaches) ---- */
+.fx-card-inner.methods h3 {
+  margin: 0 0 18px;
+  color: #233239;
+  font-size: clamp(20px, 4.2vmin, 34px);
+  text-align: center;
+}
+#methodsCols {
+  display: flex;
+  gap: 14px;
+  direction: rtl;
+}
+.method-col {
+  flex: 1;
+  background: #f1f5f6;
+  border: 3px solid #cfd8dc;
+  border-radius: 16px;
+  padding: 16px 14px;
+  text-align: center;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  position: relative;
+}
+.method-col.highlight {
+  border-color: #35b0a8;
+  background: #e8f6f4;
+  transform: translateY(-4px);
+}
+.method-col.recommended .method-badge {
+  display: inline-block;
+  margin-top: 10px;
+  background: #35b0a8;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: clamp(12px, 2.4vmin, 18px);
+}
+.method-icon { font-size: clamp(26px, 5.4vmin, 44px); }
+.method-name {
+  margin-top: 8px;
+  font-weight: 700;
+  color: #233239;
+  font-size: clamp(15px, 3vmin, 23px);
+}
+.method-text {
+  margin-top: 6px;
+  color: #546e7a;
+  font-size: clamp(12px, 2.4vmin, 18px);
+  line-height: 1.5;
+}
+
+/* ---- forbidden foods card (ep04: items appear only to be crossed out) ---- */
+.fx-card-inner.forbidden { border-top: 10px solid #c62828; }
+#forbiddenItems {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+}
+#forbiddenItems li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(15px, 3vmin, 23px);
+  font-weight: 700;
+  color: #233239;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+#forbiddenItems li.stamped { opacity: 1; transform: none; }
+#forbiddenItems li .ic { font-size: clamp(20px, 4vmin, 30px); }
+#forbiddenItems li::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  left: -6px;
+  top: 50%;
+  height: 4px;
+  border-radius: 3px;
+  background: #e53935;
+  transform: rotate(-8deg) scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.28s ease 0.18s;
+}
+#forbiddenItems li.stamped::after { transform: rotate(-8deg) scaleX(1); }
+
+/* ---- growth timeline strip (ep04 ending, ep05 hook) ---- */
+#timelineCard.timeline-overlay {
+  justify-content: flex-end;
+  align-items: center;
+  background: linear-gradient(to top, rgba(6, 18, 24, 0.5), rgba(6, 18, 24, 0));
+}
+.fx-card-inner.timeline-strip {
+  max-width: 92vw;
+  margin-bottom: 3vh;
+  padding: 20px 26px;
+  background: rgba(255, 255, 255, 0.96);
+}
+.fx-card-inner.timeline-strip h3 {
+  margin: 0 0 12px;
+  color: #233239;
+  font-size: clamp(16px, 3.4vmin, 26px);
+  text-align: center;
+}
+#timelineStages {
+  display: flex;
+  gap: 12px;
+  direction: rtl;
+  align-items: stretch;
+}
+.timeline-stage {
+  flex: 1;
+  background: #e8f6f4;
+  border: 3px solid #35b0a8;
+  border-radius: 14px;
+  padding: 10px 12px;
+  text-align: center;
+  position: relative;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.timeline-stage.on { opacity: 1; transform: none; }
+.timeline-stage.grayed {
+  background: #eceff1;
+  border-color: #b0bec5;
+}
+.timeline-stage .stage-icon { font-size: clamp(20px, 4.4vmin, 34px); }
+.timeline-stage .stage-title {
+  margin-top: 4px;
+  font-weight: 700;
+  color: #233239;
+  font-size: clamp(13px, 2.6vmin, 20px);
+}
+.timeline-stage .stage-text {
+  margin-top: 2px;
+  color: #546e7a;
+  font-size: clamp(11px, 2.2vmin, 17px);
+}
+.timeline-stage .stage-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #90a4ae;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: clamp(11px, 2vmin, 15px);
+  white-space: nowrap;
+}
+
 /* ---- HUD ---- */
 #hud {
   position: absolute;
@@ -476,3 +633,26 @@ body.mv-body {
   resize: none;
 }
 #btnDebug.on { background: #e5a13c !important; border-color: #ffd28a !important; color: #1c1206 !important; }
+
+/* Ep04's longer educational lines and voiced end card need a wider, calmer safe band. */
+body[data-episode="ep04-complementary-feeding"] #subtitleBox {
+  bottom: 6%;
+  width: 90%;
+  max-width: 940px;
+}
+body[data-episode="ep04-complementary-feeding"] #subtitle {
+  font-size: clamp(16px, 2.7vmin, 27px);
+  line-height: 1.5;
+  padding: 0.42em 0.9em;
+}
+body[data-episode="ep04-complementary-feeding"] .endCard-inner {
+  max-width: 84vw;
+  padding: 22px 30px;
+}
+body[data-episode="ep04-complementary-feeding"] #endItems {
+  font-size: clamp(14px, 2.35vmin, 21px);
+  line-height: 1.45;
+}
+body[data-episode="ep04-complementary-feeding"] #endItems li {
+  margin: 4px 0;
+}

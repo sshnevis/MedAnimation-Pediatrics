@@ -110,6 +110,24 @@ function applyCradle(rig) {
   for (const name of ['handL', 'handR']) p[name]?.scale.set(0.75, 1, 0.4);
 }
 
+function applyLapSupport(rig) {
+  // Hands rest wide beside a lap-sitting baby instead of the cradle grip —
+  // the arms hang nearly straight (slightly out+forward) so the forearms stay
+  // clear of the baby's face from both the wide and the close-up camera.
+  const p = rig.char.parts;
+  p.armL.rotation.set(-0.5, 0, 0.72);
+  p.armR.rotation.set(-0.45, 0, -0.72);
+  p.elbowL.rotation.set(-0.15, 0, 0);
+  p.elbowR.rotation.set(-0.12, 0, 0);
+  for (const name of ['handL', 'handR']) p[name]?.scale.set(0.9, 1, 0.6);
+}
+
+const carrierPreset = (rig) => {
+  const pose = rig.anim.pose || rig.char.def.defaultPose;
+  const preset = rig.char.def.poses?.[pose];
+  return rig.anim.carrier && preset && (pose === 'held' || preset.carrier) ? { pose, preset } : null;
+};
+
 /**
  * Evaluate all adult poses before attaching dependents. `rigs` is the existing
  * id -> rig map (or an array). Does not mutate anim state, reparent, or integrate
@@ -120,8 +138,10 @@ export function updatePoses(rigs, t) {
   const configured = (rig) => rig.char.def.poses?.[rig.anim.pose || rig.char.def.defaultPose];
   for (const rig of all) if (!configured(rig)) applyPose(rig, t);
   for (const rig of all) {
-    if (configured(rig) && (rig.anim.pose || rig.char.def.defaultPose) === 'held' && rig.anim.carrier) {
-      applyCradle(rig.anim.carrier);
+    const attached = carrierPreset(rig);
+    if (configured(rig) && attached) {
+      if (attached.pose === 'held') applyCradle(rig.anim.carrier);
+      else if (attached.preset.supportArms) applyLapSupport(rig.anim.carrier);
     }
   }
   // The carrier's group matrix now includes its current sitting/walking offset.
@@ -130,7 +150,8 @@ export function updatePoses(rigs, t) {
 
 /**
  * Pose state lives on rig.anim:
- * pose: 'held' | 'lying'; carrier: adult rig reference (held only);
+ * pose: 'sit' | 'held' | 'lying'; carrier: adult rig reference (carrier poses:
+ * 'held', or any preset with carrier: true, e.g. the lap 'sit');
  * heldOffset / heldRotation: [x,y,z] in carrier-local units / XYZ radians;
  * posePosition / poseRotation: [x,y,z] in the baby's parent space / XYZ radians;
  * alert: boolean; wiggle: 0..1; sleeping: boolean; breathAmplitude: number.
@@ -144,20 +165,35 @@ function applyConfiguredPose(rig, t, updateCarrier) {
   const preset = def.poses[pose];
   const sleeping = a.sleeping ?? preset.sleeping ?? false;
   const alert = a.alert ?? false;
-  const wiggle = pose === 'held' && alert ? (a.wiggle ?? 1) : 0;
+  const wiggle = (pose === 'held' || pose === 'sit') && alert ? (a.wiggle ?? 1) : 0;
   const wave = Math.sin(t * (preset.wiggleFrequency ?? 7) + phase);
   const motion = wave * (preset.wiggleAmplitude ?? 0.055) * wiggle;
 
   p.poseRoot.position.set(0, pose === 'lying' ? (preset.supportHeight ?? 0) : 0, 0);
   p.poseRoot.rotation.fromArray(pose === 'lying' ? (preset.rotation || [-Math.PI / 2, 0, 0]) : [0, 0, 0]);
   if (pose === 'held') p.poseRoot.rotation.z = motion;
+  if (pose === 'sit') p.poseRoot.rotation.z = motion * 0.6;
   p.headGroup.rotation.set(motion * 0.3, 0, 0);
-  p.armL.rotation.set(-0.2 - motion * 2, 0, -0.5);
-  p.armR.rotation.set(-0.2 + motion * 2, 0, 0.5);
-  p.legL.rotation.set(-0.12 + motion, 0, -0.12);
-  p.legR.rotation.set(-0.12 - motion, 0, 0.12);
-  for (const name of ['kneeL', 'kneeR', 'elbowL', 'elbowR']) {
-    if (p[name]) p[name].rotation.set(0, 0, 0);
+  if (pose === 'sit') {
+    // Upright lap sitting (six-month visit): thighs level across the carrier's
+    // lap, knees bent so the shins hang down, arms forward with a happy wiggle
+    // when alert. The carrier's arms stay relaxed (applyLapSupport).
+    p.legL.rotation.set(-1.35 + motion * 0.35, 0, -0.18);
+    p.legR.rotation.set(-1.35 - motion * 0.35, 0, 0.18);
+    p.armL.rotation.set(-0.55 - motion * 1.8, 0, -0.5);
+    p.armR.rotation.set(-0.55 + motion * 1.8, 0, 0.5);
+    if (p.kneeL) p.kneeL.rotation.set(1.35, 0, 0);
+    if (p.kneeR) p.kneeR.rotation.set(1.35, 0, 0);
+    if (p.elbowL) p.elbowL.rotation.set(-0.25, 0, 0);
+    if (p.elbowR) p.elbowR.rotation.set(-0.25, 0, 0);
+  } else {
+    p.armL.rotation.set(-0.2 - motion * 2, 0, -0.5);
+    p.armR.rotation.set(-0.2 + motion * 2, 0, 0.5);
+    p.legL.rotation.set(-0.12 + motion, 0, -0.12);
+    p.legR.rotation.set(-0.12 - motion, 0, 0.12);
+    for (const name of ['kneeL', 'kneeR', 'elbowL', 'elbowR']) {
+      if (p[name]) p[name].rotation.set(0, 0, 0);
+    }
   }
   // Scale depth only: after lying rotation, the torso rises/falls vertically.
   const breath = sleeping ? (a.breathAmplitude ?? preset.breathAmplitude ?? 0.025) : 0;
@@ -167,7 +203,7 @@ function applyConfiguredPose(rig, t, updateCarrier) {
   p.eyeL.scale.set(1, blink, 1);
   p.eyeR.scale.set(1, blink, 1);
 
-  if (pose === 'held' && a.carrier) {
+  if (a.carrier && (pose === 'held' || preset.carrier)) {
     const carrier = a.carrier;
     if (!carrier.char || carrier.char.def.poses?.[carrier.anim.pose || carrier.char.def.defaultPose]) {
       throw new Error('Held pose carrier must be a standard adult rig reference');
@@ -176,7 +212,8 @@ function applyConfiguredPose(rig, t, updateCarrier) {
     // here too, so the attachment never uses the preceding frame's matrix.
     if (updateCarrier) {
       applyPose(carrier, t);
-      applyCradle(carrier);
+      if (pose === 'held') applyCradle(carrier);
+      else if (preset.supportArms) applyLapSupport(carrier);
     }
     const carrierGroup = carrier.char.group;
     carrierGroup.updateWorldMatrix(true, false);

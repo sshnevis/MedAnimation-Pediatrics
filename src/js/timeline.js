@@ -104,6 +104,21 @@ export function buildTimeline(ctx) {
 
   // --- dialogue (setShot only when the shot name changes → holds) ---
   let medicineWasOn = false; // medicine insert props stay up across consecutive lines
+  let feedingWasOn = false;  // feeding tray stays up once popped (subject of the consult)
+  let methodsCfg = null;     // methods card config lives on the first flagged line
+  let methodsShown = false;
+  let methodsLast = null;    // hold the card until the last flagged line ends
+  let forbiddenCfg = null;   // forbidden card spans a window of flagged lines
+  let forbiddenFirst = null;
+  let forbiddenLast = null;
+  const lineById = (id) => scenario.lines.find((x) => x.id === id);
+  // Reset dynamic UI states at t≈0.001 (only for flags this episode actually uses)
+  // so backward seeks replay into a clean state: GSAP call() side-effects only run
+  // forward, and seekTo() rewinds to 0 then replays the crossed range.
+  if (!staging.inserts && plan.some(p => p.endCard)) tl.call(() => ui.revealEndItem(-1), null, 0.001);
+  if (plan.some(p => p.growthTimeline)) tl.call(() => ui.revealTimelineStage(-1), null, 0.001);
+  if (plan.some(p => p.forbiddenCard)) tl.call(() => ui.stampForbiddenItem(-1), null, 0.001);
+  if (plan.some(p => p.methodsCard)) tl.call(() => ui.highlightMethod(-1), null, 0.001);
   for (let i = 0; i < plan.length; i++) {
     const p = plan[i];
     if (p.id === firstLine.id) continue; // already handled by the opening
@@ -196,6 +211,73 @@ export function buildTimeline(ctx) {
       tl.call(() => ui.showCard('dose', cfg), null, L.start + L.duration * 0.45);
       tl.call(() => ui.showCard(null), null, L.end + 0.4);
     }
+    if (p.feedingTray) {
+      // the plan flag is a boolean; the tray/bowls content lives on the scenario line
+      const cfg = lineById(p.id).feedingTray;
+      const fg = world.props.feedingGroup;
+      const bowls = world.props.feedingBowlGroups || [];
+      if (fg && cfg.tray && !feedingWasOn) {
+        tl.set(fg, { visible: true }, L.start + 0.05);
+        pop(tl, fg, L.start + 0.05, 0.9);
+        feedingWasOn = true;
+      }
+      if (fg && cfg.bowls) {
+        cfg.fractions.forEach((fr, i) => { if (bowls[i]) pop(tl, bowls[i], L.start + L.duration * fr, 1); });
+      }
+    }
+    if (p.methodsCard) {
+      const cfg = lineById(p.id).methodsCard;
+      if (cfg && cfg.columns && !methodsCfg) methodsCfg = cfg; // first flagged line carries the config
+      if (cfg && cfg.highlight != null) {
+        tl.call(() => ui.highlightMethod(cfg.highlight), null, Math.max(L.start + 0.2, L.start + L.duration * 0.15));
+      }
+      if (cfg && cfg.babySelfFeed && rigs.baby) {
+        const beatAt = L.start + L.duration * 0.15;
+        tl.call(() => { rigs.baby.anim.alert = true; rigs.baby.anim.wiggle = 1; }, null, beatAt);
+        tl.call(() => { rigs.baby.anim.alert = false; rigs.baby.anim.wiggle = 0; }, null, L.end + 0.05);
+      }
+      methodsLast = L;
+      if (!methodsShown && methodsCfg) {
+        methodsShown = true;
+        tl.call(() => ui.showCard('methods', methodsCfg), null, L.start + L.duration * 0.25);
+      }
+    }
+    if (p.forbiddenCard) {
+      const cfg = lineById(p.id).forbiddenCard;
+      if (cfg && cfg.items && !forbiddenCfg) { forbiddenCfg = cfg; forbiddenFirst = L; }
+      forbiddenLast = L;
+    }
+    if (p.growthTimeline) {
+      const cfg = lineById(p.id).growthTimeline;
+      tl.call(() => ui.showCard('timeline', cfg), null, L.start + L.duration * (cfg.fractions ? cfg.fractions[0] : 0.45));
+      (cfg.stages || []).forEach((s, i) => {
+        const fr = cfg.fractions ? cfg.fractions[Math.min(i, cfg.fractions.length - 1)] : 0.45 + i * 0.15;
+        tl.call(() => ui.revealTimelineStage(i), null, L.start + L.duration * fr);
+      });
+    }
+    if (p.endCard && !staging.inserts) {
+      // ep03 handles its own end-card reveal inside the insert world; every other
+      // episode reveals the endCard bullets here during the narrator line.
+      const cfg = lineById(p.id).endCard;
+      tl.call(() => ui.showCard(null), null, Math.max(0, L.start - 0.3));
+      tl.to('#endCard', { opacity: 1, duration: 0.6, ease: 'power1.out', overwrite: 'auto' }, L.start);
+      (cfg.items || []).forEach((it, i) => {
+        const fr = cfg.fractions ? cfg.fractions[Math.min(i, cfg.fractions.length - 1)] : 0.15 + i * 0.1;
+        tl.call(() => ui.revealEndItem(i), null, L.start + L.duration * fr);
+      });
+    }
+  }
+  // held cards close after the last line that kept their flag on
+  if (methodsShown && methodsLast) {
+    tl.call(() => ui.showCard(null), null, methodsLast.end + 0.35);
+  }
+  if (forbiddenCfg && forbiddenLast) {
+    tl.call(() => ui.showCard('forbidden', forbiddenCfg), null, forbiddenFirst.start + 0.3);
+    const win = forbiddenLast.end - forbiddenFirst.start;
+    forbiddenCfg.fractions.forEach((fr, i) => {
+      tl.call(() => ui.stampForbiddenItem(i), null, forbiddenFirst.start + win * fr);
+    });
+    tl.call(() => ui.showCard(null), null, forbiddenLast.end + 0.35);
   }
   // medicine insert off after the final line that used it
   if (medicineWasOn && world.props.medicineGroup) {

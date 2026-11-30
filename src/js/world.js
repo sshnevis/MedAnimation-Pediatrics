@@ -677,6 +677,33 @@ export function buildWorld(scene, roomDef, propsDef, marks = null) {
         g.add(cpot, cbody, carm);
         break;
       }
+      case 'feedingTable': {
+        // Low feeding consult table (project 4.png): light-wood top on four
+        // short legs, with a blue sippy cup as permanent tabletop decor.
+        const [fw, fh, fd] = item.size;
+        const topF = boxMesh(fw, 1.2, fd, (item.colors && item.colors.top) || P.wood);
+        topF.position.y = fh - 0.6;
+        g.add(topF);
+        for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+          const legF = boxMesh(1.6, fh - 1.2, 1.6, (item.colors && item.colors.leg) || P.woodDark);
+          legF.position.set(sx * (fw / 2 - 1.6), (fh - 1.2) / 2, sz * (fd / 2 - 1.6));
+          g.add(legF);
+        }
+        const cupC = (item.colors && item.colors.cup) || '#5b9fe3';
+        const cupLidC = (item.colors && item.colors.cupLid) || '#3f7fc4';
+        const cupX = fw / 2 - 4;
+        const cupZ = -fd / 2 + 3;
+        const cupBody = boxMesh(2.8, 3.6, 2.8, cupC);
+        cupBody.position.set(cupX, fh + 1.8, cupZ);
+        const cupLid = boxMesh(3.2, 0.8, 3.2, cupLidC);
+        cupLid.position.set(cupX, fh + 4, cupZ);
+        const cupSpout = boxMesh(1.0, 1.4, 1.0, cupLidC);
+        cupSpout.position.set(cupX, fh + 4.7, cupZ - 0.6);
+        const cupHandle = boxMesh(0.7, 2.4, 0.7, cupC);
+        cupHandle.position.set(cupX + 1.9, fh + 2.4, cupZ);
+        g.add(cupBody, cupLid, cupSpout, cupHandle);
+        break;
+      }
       case 'welcomePoster': {
         // framed "welcome" poster with a teddy bear (back wall, pos[1] = height)
         g.position.set(item.pos[0], item.pos[1], -R.size[1] / 2 + 1.0);
@@ -1253,6 +1280,54 @@ export function buildWorld(scene, roomDef, propsDef, marks = null) {
   tray.visible = false;
   scene.add(tray);
 
+  // feeding-consult tray (ep04 pattern, hidden until popped onto the low
+  // feeding table). Guarded like the medicine insert: episodes without a
+  // feeding-props pack simply get no feedingGroup.
+  const feedingGroup = new THREE.Group();
+  feedingGroup.name = 'feedingTray';
+  const feedingBowlGroups = [];
+  const feedingTrayHeight = (PR.feedingTray && PR.feedingTray.size && PR.feedingTray.size[1]) || 1.2;
+  if (PR.feedingTray && PR.feedingFoods) {
+    const fTray = boxMesh(PR.feedingTray.size[0], PR.feedingTray.size[1], PR.feedingTray.size[2], PR.feedingTray.color);
+    feedingGroup.add(fTray);
+    const fRim = boxMesh(PR.feedingTray.size[0] + 0.8, PR.feedingTray.size[1] * 0.7, PR.feedingTray.size[2] + 0.8, shade(PR.feedingTray.color, 0.75));
+    fRim.position.y = PR.feedingTray.size[1] * 0.6;
+    feedingGroup.add(fRim);
+    const fOffsets = [-10.2, -5.1, 0, 5.1, 10.2];
+    PR.feedingFoods.forEach((food, i) => {
+      const fg = new THREE.Group();
+      fg.userData.foodId = food.id;
+      const c = food.colors;
+      const foot = boxMesh(3, 0.5, 3, shade(c.bowl, 0.8));
+      foot.position.y = 0.25;
+      const bowl = boxMesh(4.2, 2, 4.2, c.bowl);
+      bowl.position.y = 1.3;
+      // Keep the rim 0.4 proud of the bowl sides so parallel faces clear Rule 24.
+      const rim = boxMesh(5.0, 0.5, 5.0, shade(c.bowl, 0.9));
+      rim.position.y = 2.3;
+      const mound = boxMesh(2.8, 1.6, 2.8, c.food);
+      mound.position.y = 2.8;
+      const chip = boxMesh(1, 0.9, 1, shade(c.food, 0.92));
+      chip.position.set(0.5, 3.8, 0.3);
+      fg.add(foot, bowl, rim, mound, chip);
+      const lbl = textSprite(food.label, { fontSize: 28, pad: 8, bg: 'rgba(0,0,0,0)', fg: '#263238' });
+      lbl.position.y = 5;
+      lbl.scale.multiplyScalar(PR.feedingTray.labelScale ?? 0.45);
+      fg.add(lbl);
+      fg.position.set(fOffsets[i], feedingTrayHeight * 0.5, 0);
+      fg.scale.setScalar(0.001);
+      feedingGroup.add(fg);
+      feedingBowlGroups.push(fg);
+    });
+  }
+  const feedXZ = (M && M.feeding) || { x: 4, z: 5 };
+  const feedingTable = R.furniture.find((item) => item.type === 'feedingTable');
+  const tableTop = feedingTable ? feedingTable.size[1] : 9;
+  feedingGroup.position.set(feedXZ.x, tableTop + feedingTrayHeight * 0.5, feedXZ.z);
+  feedingGroup.rotation.y = PR.feedingTray && PR.feedingTray.rotY ? PR.feedingTray.rotY : 0;
+  feedingGroup.visible = false;
+  scene.add(feedingGroup);
+
   const waterGroup = new THREE.Group();
   waterGroup.name = 'water';
   if (PR.water) {
@@ -1367,7 +1442,7 @@ export function buildWorld(scene, roomDef, propsDef, marks = null) {
     scene.add(medicineGroup);
   }
 
-  world.props = { tray, foodGroups, waterGroup, warnGroup, heart, medicineGroup };
+  world.props = { tray, foodGroups, waterGroup, warnGroup, heart, medicineGroup, feedingGroup, feedingBowlGroups };
 
   // ---- per-frame pure-time updates (clock hands, heart pulse) ----
   world.apply = function (t) {
