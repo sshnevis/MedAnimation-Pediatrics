@@ -52,14 +52,14 @@ export function buildWorld(scene, roomDef, propsDef, marks = null) {
     if (doorL === null) return [[-full / 2, full / 2]];
     return [[-full / 2, doorL], [doorR, full / 2]];
   };
-  for (const [a, b] of doorSpans(W)) {
+  for (const [a, b] of doorSpans(W - 2.4)) {
     const trimB = boxMesh(b - a, 1.4, 1.5, P.wallTrim);
     trimB.position.set((a + b) / 2, 0.7, -D / 2 - 0.35); // front: -D/2+0.4
     trimB.castShadow = false;
     trimB.name = 'trim-back';
     scene.add(trimB);
   }
-  for (const [a, b] of doorSpans(W)) {
+  for (const [a, b] of doorSpans(W - 2.4)) {
     const baseB = boxMesh(b - a, 2.6, 0.8, P.wallTrim);
     baseB.position.set((a + b) / 2, 1.3, -D / 2 + 0.4); // front: -D/2+0.8
     baseB.castShadow = false;
@@ -120,10 +120,16 @@ export function buildWorld(scene, roomDef, propsDef, marks = null) {
     const wc = R.wainscot.color;
     // bands sit proud of the wall faces (walls are at -D/2 and -W/2 outer edges);
     // back-wall ladder: band front 1.2, rail front 1.6 (≥0.35 steps, Rule 24)
-    const backW = boxMesh(W, wh, 0.5, wc);
-    backW.position.set(0, wh / 2, -D / 2 + 0.95);
-    backW.castShadow = false;
-    backW.name = 'wainscot-back';
+    // Keep the wainscot and cap rail clear of the doorway so neither hides
+    // the bottom of the door panel.
+    const backW = [];
+    for (const [a, b] of doorSpans(W - 1.2)) {
+      const band = boxMesh(b - a, wh, 0.5, wc);
+      band.position.set((a + b) / 2, wh / 2, -D / 2 + 0.95);
+      band.castShadow = false;
+      band.name = 'wainscot-back';
+      backW.push(band);
+    }
     const leftW = winOnLeft
       ? null // segmented below — the band is cut by the window opening too
       : (() => {
@@ -153,11 +159,16 @@ export function buildWorld(scene, roomDef, propsDef, marks = null) {
     const rightW = boxMesh(0.5, wh, rightDepth, wc);
     rightW.position.set(W / 2 - 0.85, wh / 2, -D / 2 + rightDepth / 2);
     rightW.castShadow = false;
-    scene.add(backW, leftW, rightW);
+    scene.add(...backW, leftW, rightW);
     // thin cap rail on top of the band — proud of the band face, not flush
     if (R.wainscot.rail) {
-      const railB = boxMesh(W, 0.9, 0.8, R.wainscot.rail);
-      railB.position.set(0, wh + 0.45, -D / 2 + 1.2); // front: -D/2+1.6
+      const railB = [];
+      for (const [a, b] of doorSpans(W - 1.2)) {
+        const rail = boxMesh(b - a, 0.9, 0.8, R.wainscot.rail);
+        rail.position.set((a + b) / 2, wh + 0.45, -D / 2 + 1.2); // front: -D/2+1.6
+        rail.name = 'rail-back';
+        railB.push(rail);
+      }
       const railL = winOnLeft
         ? null // rail is cut by the window opening on the window wall
         : (() => {
@@ -177,10 +188,10 @@ export function buildWorld(scene, roomDef, propsDef, marks = null) {
       }
       const railR = boxMesh(0.8, 0.9, rightDepth, R.wainscot.rail);
       railR.position.set(W / 2 - 1.0, wh + 0.45, -D / 2 + rightDepth / 2);
-      railB.castShadow = false;
+      railB.forEach((rail) => { rail.castShadow = false; });
       if (railL) railL.castShadow = false;
       railR.castShadow = false;
-      scene.add(railB, railL, railR);
+      scene.add(...railB, railL, railR);
     }
   }
 
@@ -206,12 +217,12 @@ export function buildWorld(scene, roomDef, propsDef, marks = null) {
   // it at oblique camera angles. The sky sits deep (front at TZ-0.15) so the
   // tree trunks/crowns can keep their approved depth in front of it.
   const sky = boxMesh(win.width + 6, win.height + 6, 0.5, win.sky || '#aee3f5');
-  sky.position.set(win.x, win.y, TZ - 0.4);
+  sky.position.set(win.x, win.y, TZ - 2.6);
   sky.castShadow = false;
   sky.name = 'win-sky';
   winG.add(sky);
   const horizon = boxMesh(win.width + 2, win.height * 0.45, 0.6, '#8fd08a');
-  horizon.position.set(win.x, sillY + win.height * 0.14, TZ + 0.9);
+  horizon.position.set(win.x, sillY + win.height * 0.14, TZ - 1.3);
   horizon.castShadow = false;
   horizon.name = 'win-horizon';
   winG.add(horizon);
@@ -739,9 +750,14 @@ export function buildWorld(scene, roomDef, propsDef, marks = null) {
         g.add(bar1, bar2, heartP);
         // Persian label printed ON the poster (e.g. «سلامت کودکان»)
         if (item.label) {
-          const lbl = textSprite(item.label, { fontSize: 36, bg: 'rgba(0,0,0,0)', fg: '#263238' });
-          lbl.position.set(0.15, -4.6, 1.0);
-          lbl.scale.multiplyScalar(0.42);
+          const text = textSprite(item.label, { fontSize: 36, bg: 'rgba(0,0,0,0)', fg: '#263238' });
+          const lbl = new THREE.Mesh(
+            new THREE.PlaneGeometry(text.scale.x * 0.42, text.scale.y * 0.42),
+            new THREE.MeshBasicMaterial({ map: text.material.map, transparent: true, depthWrite: false, side: THREE.DoubleSide })
+          );
+          text.material.dispose();
+          lbl.position.set(0.15, -4.6, 1.25);
+          lbl.castShadow = false;
           g.add(lbl);
         }
         // wall decor: no cast shadows (reference image has clean walls)

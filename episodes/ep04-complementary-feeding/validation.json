@@ -1,7 +1,7 @@
 {
   "source": "scenario/project 4-farsi.txt",
   "sourceSha256": "dfcb70eedd7ba8eb2e57dd81e709c8fb4f40ab9692cf8409b0e5ad96e85c2193",
-  "scenarioSha256": "ddb5bbbd545d88de7d991e1065fb4e4e6bd988b32962987196dfcc7b1349682d",
+  "scenarioSha256": "caf11f6d50b67e98aae49b0efd7ae2165616d6ea53f361d8a44e8d808371bd3e",
   "comparisonMethod": "UTF-8 byte equality; punctuation, diacritics, Arabic/Persian letters and ZWNJ are preserved",
   "passed": true,
   "comparedLines": 49,

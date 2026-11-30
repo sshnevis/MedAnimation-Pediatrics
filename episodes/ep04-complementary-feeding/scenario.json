@@ -41,7 +41,7 @@
       "duration": 0.5,
       "kicker": "این قسمت",
       "title": "شروع غذای کمکی",
-      "frame": 330,
+      "frame": 3272,
       "frameAt": 0.42
     },
     "outro": {
@@ -158,7 +158,10 @@
       "display": "یعنی تخم‌مرغ هم از همون اول می‌تونم بدم؟",
       "tts": "یعنی تخم‌مرغ هم از همون اول می‌تونم بدم؟",
       "camera": "medium-family",
-      "action": "Egg question; the egg bowl pulses."
+      "action": "Egg question; the egg bowl pulses.",
+      "feedingTray": {
+        "eggPulse": true
+      }
     },
     {
       "id": "L13",
@@ -380,7 +383,8 @@
       "infantCard": {
         "icon": "⚠️",
         "title": "خطر خفگی",
-        "text": "آجیل کامل · انگور درسته · هویج خام · آب‌نبات"
+        "text": "آجیل کامل · انگور درسته · هویج خام · آب‌نبات",
+        "crossedOut": true
       }
     },
     {
@@ -669,7 +673,8 @@
       },
       {
         "id": "L12",
-        "shot": "medium-family"
+        "shot": "medium-family",
+        "feedingTray": true
       },
       {
         "id": "L13",

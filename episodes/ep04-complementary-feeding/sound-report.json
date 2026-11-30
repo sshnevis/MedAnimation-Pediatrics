@@ -1,0 +1,1199 @@
+{
+  "episode": "ep04-complementary-feeding",
+  "status": "built; audio-only QA report follows",
+  "mainTimelineDurationSeconds": 501.22,
+  "toolchain": {
+    "node": "v24.22.1",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "inputs": {
+    "scenarioSha256": "caf11f6d50b67e98aae49b0efd7ae2165616d6ea53f361d8a44e8d808371bd3e",
+    "timingSha256": "f82069421482140a95d38d1b9e6e2e51a9776b30cd2b9a735ed1d49f55384f1f"
+  },
+  "counts": {
+    "catalogSources": 4,
+    "derivedAssets": 5,
+    "beds": 1,
+    "hits": 28,
+    "sceneWhooshes": 4,
+    "foley": 6,
+    "cardAndBulletUI": 18
+  },
+  "levelPolicy": {
+    "clinic": "conditioned catalog conversation murmur, -27 dBFS mean at assembler gain 1.4",
+    "whoosh": "-16 dBFS peak",
+    "trayFoley": "-25 dBFS peak",
+    "UI": "-12 dBFS peak, crossed-out stamp -14 dBFS peak",
+    "speechPriority": "TTS remains at unity; ambience is quiet and accents are brief. Perceptual dominance still requires listening."
+  },
+  "sources": {
+    "murmur": {
+      "file": "tools/Sound pack SFX/Background noise sounds/freesound_community-conversation-25675.mp3",
+      "sha256": "ab05d586d47104a6c0f8c7c35c521e078e6f0518a53270cd7a88f8a3d21d8bb5",
+      "levels": {
+        "meanDbfs": -44,
+        "peakDbfs": -21.7
+      },
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "sample_rate": "24000",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "60.816000"
+        }
+      }
+    },
+    "whoosh": {
+      "file": "tools/Sound pack SFX/GoBird Masterclass SFX Pack/GoBird Masterclass SFX Pack/DSGNWhsh_Short Whip, Short Whoosh 3_Ocular Sounds_Quick Whips_The Complete Whooshes Collection.wav",
+      "sha256": "2eae1456139136c14e7b1bf3802396cb6791cf80aaddeab463fe69101ce51eab",
+      "levels": {
+        "meanDbfs": -27.3,
+        "peakDbfs": -8.6
+      },
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "sample_rate": "96000",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "0.313656"
+        }
+      }
+    },
+    "paper": {
+      "file": "tools/Sound pack SFX/GoBird Masterclass SFX Pack/GoBird Masterclass SFX Pack/Paper Foley Paper Rattle.wav",
+      "sha256": "2ea52a7a6a6020ab21f1641b7f21bec9f9434fd3eb5b3d1444b48b3afb5a991b",
+      "levels": {
+        "meanDbfs": -41.6,
+        "peakDbfs": -16.9
+      },
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "0.960000"
+        }
+      }
+    },
+    "ui": {
+      "file": "tools/Sound pack SFX/Ui Sound Effects/Ui Click Digital 03.wav",
+      "sha256": "f44e1372c1cf9aa5a89e2aac48ef060647749d5984386a2b2bc8a3b213cf0257",
+      "levels": {
+        "meanDbfs": -32.2,
+        "peakDbfs": -9.7
+      },
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "sample_rate": "48000",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "0.215979"
+        }
+      }
+    }
+  },
+  "assets": {
+    "clinic": {
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/clinic-murmur.wav",
+      "source": "tools/Sound pack SFX/Background noise sounds/freesound_community-conversation-25675.mp3",
+      "sourceSha256": "ab05d586d47104a6c0f8c7c35c521e078e6f0518a53270cd7a88f8a3d21d8bb5",
+      "sha256": "6eb55138efa7033934e909db4696eeb07940b86d3685e7e15d7f28280243eaeb",
+      "filter": "highpass=f=90,volume=32dB,alimiter=limit=0.0625:attack=5:release=100:level=false,volume=2.1774392864352414dB",
+      "mixGain": 1.4,
+      "target": {
+        "metric": "mean dBFS",
+        "value": -27
+      },
+      "beforeNormalization": {
+        "meanDbfs": -32.1,
+        "peakDbfs": -22.9
+      },
+      "fileLevels": {
+        "meanDbfs": -29.9,
+        "peakDbfs": -20.7
+      },
+      "actualMixLevels": {
+        "meanDbfs": -27,
+        "peakDbfs": -17.8
+      },
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "sample_rate": "48000",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "60.816000"
+        }
+      }
+    },
+    "whoosh": {
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/transition-whoosh.wav",
+      "source": "tools/Sound pack SFX/GoBird Masterclass SFX Pack/GoBird Masterclass SFX Pack/DSGNWhsh_Short Whip, Short Whoosh 3_Ocular Sounds_Quick Whips_The Complete Whooshes Collection.wav",
+      "sourceSha256": "2eae1456139136c14e7b1bf3802396cb6791cf80aaddeab463fe69101ce51eab",
+      "sha256": "189f067317b0d8aa94753dd331c2404bde7cd07326e2e9c54a721fbb20bee1b0",
+      "filter": "atrim=0:0.34,asetpts=PTS-STARTPTS,highpass=f=180,lowpass=f=6500,afade=t=in:d=0.008,afade=t=out:st=0.25:d=0.09,volume=-7.5dB",
+      "mixGain": 1,
+      "target": {
+        "metric": "peak dBFS",
+        "value": -16
+      },
+      "beforeNormalization": {
+        "meanDbfs": -27.3,
+        "peakDbfs": -8.5
+      },
+      "fileLevels": {
+        "meanDbfs": -34.8,
+        "peakDbfs": -16
+      },
+      "actualMixLevels": {
+        "meanDbfs": -34.8,
+        "peakDbfs": -16
+      },
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "sample_rate": "48000",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "0.313667"
+        }
+      }
+    },
+    "trayPop": {
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+      "source": "tools/Sound pack SFX/GoBird Masterclass SFX Pack/GoBird Masterclass SFX Pack/Paper Foley Paper Rattle.wav",
+      "sourceSha256": "2ea52a7a6a6020ab21f1641b7f21bec9f9434fd3eb5b3d1444b48b3afb5a991b",
+      "sha256": "68b8453575eced9704bd7dbb869b6a107292fd80629a2fa9a7be3b76e3b2e5b0",
+      "filter": "atrim=start=0.1:end=0.7,asetpts=PTS-STARTPTS,highpass=f=150,lowpass=f=2200,afade=t=in:d=0.025,afade=t=out:st=0.45:d=0.15,volume=-7.300000000000001dB",
+      "mixGain": 1,
+      "target": {
+        "metric": "peak dBFS",
+        "value": -25
+      },
+      "beforeNormalization": {
+        "meanDbfs": -41.7,
+        "peakDbfs": -17.7
+      },
+      "fileLevels": {
+        "meanDbfs": -49,
+        "peakDbfs": -25
+      },
+      "actualMixLevels": {
+        "meanDbfs": -49,
+        "peakDbfs": -25
+      },
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "sample_rate": "48000",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "0.600000"
+        }
+      }
+    },
+    "ui": {
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "source": "tools/Sound pack SFX/Ui Sound Effects/Ui Click Digital 03.wav",
+      "sourceSha256": "f44e1372c1cf9aa5a89e2aac48ef060647749d5984386a2b2bc8a3b213cf0257",
+      "sha256": "2765ddf412ce208787c59897f7fcc9dd9ad365bcc087d97560a19753ba8d9d67",
+      "filter": "atrim=0:0.2,asetpts=PTS-STARTPTS,afade=t=in:d=0.004,afade=t=out:st=0.13:d=0.07,volume=-2.3000000000000007dB",
+      "mixGain": 1,
+      "target": {
+        "metric": "peak dBFS",
+        "value": -12
+      },
+      "beforeNormalization": {
+        "meanDbfs": -31.8,
+        "peakDbfs": -9.7
+      },
+      "fileLevels": {
+        "meanDbfs": -34.1,
+        "peakDbfs": -12
+      },
+      "actualMixLevels": {
+        "meanDbfs": -34.1,
+        "peakDbfs": -12
+      },
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "sample_rate": "48000",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "0.200000"
+        }
+      }
+    },
+    "stamp": {
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+      "source": "tools/Sound pack SFX/Ui Sound Effects/Ui Click Digital 03.wav",
+      "sourceSha256": "f44e1372c1cf9aa5a89e2aac48ef060647749d5984386a2b2bc8a3b213cf0257",
+      "sha256": "59212caa66bfe8b3622999934e29a8dcfb5e2d3a7a1a002c364112dc2d5f46b0",
+      "filter": "atrim=0:0.16,asetpts=PTS-STARTPTS,lowpass=f=4500,afade=t=in:d=0.004,afade=t=out:st=0.10:d=0.06,volume=-2.5dB",
+      "mixGain": 1,
+      "target": {
+        "metric": "peak dBFS",
+        "value": -14
+      },
+      "beforeNormalization": {
+        "meanDbfs": -34.2,
+        "peakDbfs": -11.5
+      },
+      "fileLevels": {
+        "meanDbfs": -36.7,
+        "peakDbfs": -14
+      },
+      "actualMixLevels": {
+        "meanDbfs": -36.7,
+        "peakDbfs": -14
+      },
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "sample_rate": "48000",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "0.160000"
+        }
+      }
+    }
+  },
+  "cues": [
+    {
+      "at": 87.136,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/transition-whoosh.wav",
+      "gain": 1,
+      "line": "L09",
+      "fraction": 0.02,
+      "purpose": "scene transition",
+      "category": "whoosh"
+    },
+    {
+      "at": 94.67,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+      "gain": 1,
+      "line": "L10",
+      "fraction": 0.05,
+      "purpose": "feeding tray appears",
+      "category": "foley"
+    },
+    {
+      "at": 103.9544,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+      "gain": 1,
+      "line": "L11",
+      "fraction": 0.06,
+      "purpose": "labeled food bowl appears",
+      "category": "foley"
+    },
+    {
+      "at": 106.5176,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+      "gain": 1,
+      "line": "L11",
+      "fraction": 0.24,
+      "purpose": "labeled food bowl appears",
+      "category": "foley"
+    },
+    {
+      "at": 109.0808,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+      "gain": 1,
+      "line": "L11",
+      "fraction": 0.42,
+      "purpose": "labeled food bowl appears",
+      "category": "foley"
+    },
+    {
+      "at": 111.644,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+      "gain": 1,
+      "line": "L11",
+      "fraction": 0.6,
+      "purpose": "labeled food bowl appears",
+      "category": "foley"
+    },
+    {
+      "at": 114.2072,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+      "gain": 1,
+      "line": "L11",
+      "fraction": 0.78,
+      "purpose": "labeled food bowl appears",
+      "category": "foley"
+    },
+    {
+      "at": 191.6888,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L19",
+      "fraction": 0.32,
+      "purpose": "new-food spacing card",
+      "category": "UI"
+    },
+    {
+      "at": 231.1896,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/transition-whoosh.wav",
+      "gain": 1,
+      "line": "L23",
+      "fraction": 0.02,
+      "purpose": "scene transition",
+      "category": "whoosh"
+    },
+    {
+      "at": 242.6268,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L24",
+      "fraction": 0.32,
+      "purpose": "feeding-methods card",
+      "category": "UI"
+    },
+    {
+      "at": 323.3956,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L34",
+      "fraction": 0.32,
+      "purpose": "choking-risk card",
+      "category": "UI"
+    },
+    {
+      "at": 347.118,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/transition-whoosh.wav",
+      "gain": 1,
+      "line": "L36",
+      "fraction": 0.02,
+      "purpose": "scene transition",
+      "category": "whoosh"
+    },
+    {
+      "at": 354.8,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+      "gain": 1,
+      "line": "L37",
+      "fraction": 0.1,
+      "purpose": "forbidden item crossed out",
+      "category": "UI"
+    },
+    {
+      "at": 356.72,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+      "gain": 1,
+      "line": "L37",
+      "fraction": 0.3,
+      "purpose": "forbidden item crossed out",
+      "category": "UI"
+    },
+    {
+      "at": 356.912,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L37",
+      "fraction": 0.32,
+      "purpose": "forbidden-food card",
+      "category": "UI"
+    },
+    {
+      "at": 357.488,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+      "gain": 1,
+      "line": "L37",
+      "fraction": 0.38,
+      "purpose": "forbidden item crossed out",
+      "category": "UI"
+    },
+    {
+      "at": 358.448,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+      "gain": 1,
+      "line": "L37",
+      "fraction": 0.48,
+      "purpose": "forbidden item crossed out",
+      "category": "UI"
+    },
+    {
+      "at": 359.792,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+      "gain": 1,
+      "line": "L37",
+      "fraction": 0.62,
+      "purpose": "forbidden item crossed out",
+      "category": "UI"
+    },
+    {
+      "at": 362,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+      "gain": 1,
+      "line": "L37",
+      "fraction": 0.85,
+      "purpose": "forbidden item crossed out",
+      "category": "UI"
+    },
+    {
+      "at": 394.0208,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/transition-whoosh.wav",
+      "gain": 1,
+      "line": "L41",
+      "fraction": 0.02,
+      "purpose": "scene transition",
+      "category": "whoosh"
+    },
+    {
+      "at": 459.83,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L48",
+      "fraction": 0.32,
+      "purpose": "growth timeline",
+      "category": "UI"
+    },
+    {
+      "at": 467.68,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L49",
+      "fraction": 0.07,
+      "purpose": "end-card bullet",
+      "category": "UI"
+    },
+    {
+      "at": 471.6,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L49",
+      "fraction": 0.21,
+      "purpose": "end-card bullet",
+      "category": "UI"
+    },
+    {
+      "at": 474.68,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L49",
+      "fraction": 0.32,
+      "purpose": "narrated end card",
+      "category": "UI"
+    },
+    {
+      "at": 476.08,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L49",
+      "fraction": 0.37,
+      "purpose": "end-card bullet",
+      "category": "UI"
+    },
+    {
+      "at": 480.28,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L49",
+      "fraction": 0.52,
+      "purpose": "end-card bullet",
+      "category": "UI"
+    },
+    {
+      "at": 484.76,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L49",
+      "fraction": 0.68,
+      "purpose": "end-card bullet",
+      "category": "UI"
+    },
+    {
+      "at": 488.96,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L49",
+      "fraction": 0.83,
+      "purpose": "end-card bullet",
+      "category": "UI"
+    }
+  ],
+  "safety": {
+    "noMusic": true,
+    "noImpacts": true,
+    "noForbiddenFoodProps": true,
+    "noTTSNetworkCalls": true
+  },
+  "QA": {
+    "sourceAndDerivedLevelsMeasured": true,
+    "fullMixDecode": "PENDING: built by validation/assembly workflow",
+    "perceptualReview": "PENDING: coordinator listening"
+  },
+  "reproduce": [
+    "tools\\node24.cmd episodes\\ep04-complementary-feeding\\build-sound.cjs",
+    "tools\\node24.cmd tools\\assemble.js --ep ep04-complementary-feeding"
+  ],
+  "commands": [
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "tools/Sound pack SFX/Background noise sounds/freesound_community-conversation-25675.mp3",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffprobe",
+      "args": [
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration:stream=sample_rate,channels",
+        "-of",
+        "json",
+        "tools/Sound pack SFX/Background noise sounds/freesound_community-conversation-25675.mp3"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "tools/Sound pack SFX/GoBird Masterclass SFX Pack/GoBird Masterclass SFX Pack/DSGNWhsh_Short Whip, Short Whoosh 3_Ocular Sounds_Quick Whips_The Complete Whooshes Collection.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffprobe",
+      "args": [
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration:stream=sample_rate,channels",
+        "-of",
+        "json",
+        "tools/Sound pack SFX/GoBird Masterclass SFX Pack/GoBird Masterclass SFX Pack/DSGNWhsh_Short Whip, Short Whoosh 3_Ocular Sounds_Quick Whips_The Complete Whooshes Collection.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "tools/Sound pack SFX/GoBird Masterclass SFX Pack/GoBird Masterclass SFX Pack/Paper Foley Paper Rattle.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffprobe",
+      "args": [
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration:stream=sample_rate,channels",
+        "-of",
+        "json",
+        "tools/Sound pack SFX/GoBird Masterclass SFX Pack/GoBird Masterclass SFX Pack/Paper Foley Paper Rattle.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "tools/Sound pack SFX/Ui Sound Effects/Ui Click Digital 03.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffprobe",
+      "args": [
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration:stream=sample_rate,channels",
+        "-of",
+        "json",
+        "tools/Sound pack SFX/Ui Sound Effects/Ui Click Digital 03.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-nostdin",
+        "-i",
+        "tools/Sound pack SFX/Background noise sounds/freesound_community-conversation-25675.mp3",
+        "-af",
+        "highpass=f=90,volume=32dB,alimiter=limit=0.0625:attack=5:release=100:level=false",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-c:a",
+        "pcm_s24le",
+        "-threads",
+        "1",
+        "episodes/ep04-complementary-feeding/audio/sfx/clinic-murmur.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "episodes/ep04-complementary-feeding/audio/sfx/clinic-murmur.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-nostdin",
+        "-i",
+        "tools/Sound pack SFX/Background noise sounds/freesound_community-conversation-25675.mp3",
+        "-af",
+        "highpass=f=90,volume=32dB,alimiter=limit=0.0625:attack=5:release=100:level=false,volume=2.1774392864352414dB",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-c:a",
+        "pcm_s24le",
+        "-threads",
+        "1",
+        "episodes/ep04-complementary-feeding/audio/sfx/clinic-murmur.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "episodes/ep04-complementary-feeding/audio/sfx/clinic-murmur.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "episodes/ep04-complementary-feeding/audio/sfx/clinic-murmur.wav",
+        "-af",
+        "volume=1.4,volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffprobe",
+      "args": [
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration:stream=sample_rate,channels",
+        "-of",
+        "json",
+        "episodes/ep04-complementary-feeding/audio/sfx/clinic-murmur.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-nostdin",
+        "-i",
+        "tools/Sound pack SFX/GoBird Masterclass SFX Pack/GoBird Masterclass SFX Pack/DSGNWhsh_Short Whip, Short Whoosh 3_Ocular Sounds_Quick Whips_The Complete Whooshes Collection.wav",
+        "-af",
+        "atrim=0:0.34,asetpts=PTS-STARTPTS,highpass=f=180,lowpass=f=6500,afade=t=in:d=0.008,afade=t=out:st=0.25:d=0.09",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-c:a",
+        "pcm_s24le",
+        "-threads",
+        "1",
+        "-t",
+        "0.34",
+        "episodes/ep04-complementary-feeding/audio/sfx/transition-whoosh.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "episodes/ep04-complementary-feeding/audio/sfx/transition-whoosh.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-nostdin",
+        "-i",
+        "tools/Sound pack SFX/GoBird Masterclass SFX Pack/GoBird Masterclass SFX Pack/DSGNWhsh_Short Whip, Short Whoosh 3_Ocular Sounds_Quick Whips_The Complete Whooshes Collection.wav",
+        "-af",
+        "atrim=0:0.34,asetpts=PTS-STARTPTS,highpass=f=180,lowpass=f=6500,afade=t=in:d=0.008,afade=t=out:st=0.25:d=0.09,volume=-7.5dB",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-c:a",
+        "pcm_s24le",
+        "-threads",
+        "1",
+        "-t",
+        "0.34",
+        "episodes/ep04-complementary-feeding/audio/sfx/transition-whoosh.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "episodes/ep04-complementary-feeding/audio/sfx/transition-whoosh.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "episodes/ep04-complementary-feeding/audio/sfx/transition-whoosh.wav",
+        "-af",
+        "volume=1,volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffprobe",
+      "args": [
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration:stream=sample_rate,channels",
+        "-of",
+        "json",
+        "episodes/ep04-complementary-feeding/audio/sfx/transition-whoosh.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-nostdin",
+        "-i",
+        "tools/Sound pack SFX/GoBird Masterclass SFX Pack/GoBird Masterclass SFX Pack/Paper Foley Paper Rattle.wav",
+        "-af",
+        "atrim=start=0.1:end=0.7,asetpts=PTS-STARTPTS,highpass=f=150,lowpass=f=2200,afade=t=in:d=0.025,afade=t=out:st=0.45:d=0.15",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-c:a",
+        "pcm_s24le",
+        "-threads",
+        "1",
+        "-t",
+        "0.6",
+        "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-nostdin",
+        "-i",
+        "tools/Sound pack SFX/GoBird Masterclass SFX Pack/GoBird Masterclass SFX Pack/Paper Foley Paper Rattle.wav",
+        "-af",
+        "atrim=start=0.1:end=0.7,asetpts=PTS-STARTPTS,highpass=f=150,lowpass=f=2200,afade=t=in:d=0.025,afade=t=out:st=0.45:d=0.15,volume=-7.300000000000001dB",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-c:a",
+        "pcm_s24le",
+        "-threads",
+        "1",
+        "-t",
+        "0.6",
+        "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+        "-af",
+        "volume=1,volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffprobe",
+      "args": [
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration:stream=sample_rate,channels",
+        "-of",
+        "json",
+        "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-nostdin",
+        "-i",
+        "tools/Sound pack SFX/Ui Sound Effects/Ui Click Digital 03.wav",
+        "-af",
+        "atrim=0:0.2,asetpts=PTS-STARTPTS,afade=t=in:d=0.004,afade=t=out:st=0.13:d=0.07",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-c:a",
+        "pcm_s24le",
+        "-threads",
+        "1",
+        "-t",
+        "0.2",
+        "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-nostdin",
+        "-i",
+        "tools/Sound pack SFX/Ui Sound Effects/Ui Click Digital 03.wav",
+        "-af",
+        "atrim=0:0.2,asetpts=PTS-STARTPTS,afade=t=in:d=0.004,afade=t=out:st=0.13:d=0.07,volume=-2.3000000000000007dB",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-c:a",
+        "pcm_s24le",
+        "-threads",
+        "1",
+        "-t",
+        "0.2",
+        "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+        "-af",
+        "volume=1,volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffprobe",
+      "args": [
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration:stream=sample_rate,channels",
+        "-of",
+        "json",
+        "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-nostdin",
+        "-i",
+        "tools/Sound pack SFX/Ui Sound Effects/Ui Click Digital 03.wav",
+        "-af",
+        "atrim=0:0.16,asetpts=PTS-STARTPTS,lowpass=f=4500,afade=t=in:d=0.004,afade=t=out:st=0.10:d=0.06",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-c:a",
+        "pcm_s24le",
+        "-threads",
+        "1",
+        "-t",
+        "0.16",
+        "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-nostdin",
+        "-i",
+        "tools/Sound pack SFX/Ui Sound Effects/Ui Click Digital 03.wav",
+        "-af",
+        "atrim=0:0.16,asetpts=PTS-STARTPTS,lowpass=f=4500,afade=t=in:d=0.004,afade=t=out:st=0.10:d=0.06,volume=-2.5dB",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-c:a",
+        "pcm_s24le",
+        "-threads",
+        "1",
+        "-t",
+        "0.16",
+        "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-i",
+        "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+        "-af",
+        "volume=1,volumedetect",
+        "-f",
+        "null",
+        "-"
+      ]
+    },
+    {
+      "executable": "ffprobe",
+      "args": [
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration:stream=sample_rate,channels",
+        "-of",
+        "json",
+        "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav"
+      ]
+    },
+    {
+      "executable": "ffmpeg",
+      "args": [
+        "-version"
+      ]
+    }
+  ]
+}

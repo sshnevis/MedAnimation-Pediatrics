@@ -36,7 +36,7 @@
     { "type": "bookshelf",     "pos": [-62, 28],  "rotY": 1.5708 },
     { "type": "plant",         "pos": [-58, -44], "colors": { "pot": "#bf6b3f", "leaf": "#43a047" } },
     { "type": "plant",         "pos": [64, 44],   "colors": { "pot": "#e0a25e", "leaf": "#66bb6a" } },
-    { "type": "drawerCabinet", "pos": [24, -48],  "rotY": 0,       "size": [22, 16, 10] },
+    { "type": "drawerCabinet", "pos": [0, -48],   "rotY": 0,       "size": [22, 16, 10] },
     { "type": "drawerCabinet", "pos": [66, -6],   "rotY": -1.5708, "size": [20, 16, 10] },
     { "type": "examBed",       "pos": [56, -30],  "rotY": 1.5708,  "size": [26, 9, 14] },
     { "type": "stool",         "pos": [42, -30],  "rotY": 0 },
@@ -66,9 +66,10 @@
   "shots": {
     "wide-establishing": { "pos": [-92, 54, 140], "target": [-2, 15, -4], "dolly": 0.03 },
     "medium-doctor":     { "pos": [-4, 26, 30], "target": [-36, 14, -24], "dolly": 0 },
-    "medium-family":     { "pos": [-50, 38, -38], "target": [22, 12, 4], "dolly": 0 },
+
+    "medium-family":     { "pos": [-57.2, 49.4, -42.2], "target": [22, -8.6, 4], "dolly": 0 },
     "medium-family-close": { "pos": [-26, 22, 34], "target": [28, 13, 13], "dolly": 0 },
-    "family-two-shot":   { "pos": [-26, 19, -22], "target": [24, 12, 12], "dolly": 0 },
+    "family-two-shot":   { "pos": [-31, 24.7, -25.4], "target": [24, -1.6, 12], "dolly": 0 },
     "close-mother":      { "pos": [62, 36, 148], "target": [-2, 9, -16], "dolly": 0 },
     "close-doctor":      { "pos": [-8, 18, 8],  "target": [-34, 15, -24], "dolly": 0 },
     "close-baby":        { "pos": [-15, 32, -5], "target": [15, 20, 13], "dolly": 0 },

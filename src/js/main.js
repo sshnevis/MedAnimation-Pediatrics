@@ -213,11 +213,11 @@ async function boot() {
       cam.pos.pz
     );
     camera.lookAt(cam.target.tx, cam.target.ty, cam.target.tz);
-    camera.rotation.z += Math.sin(t * 0.6) * 0.005;
     if (DIAG_CAM && DIAG_CAM.length === 6 && DIAG_CAM.every(Number.isFinite)) {
       camera.position.set(DIAG_CAM[0], DIAG_CAM[1], DIAG_CAM[2]);
       camera.lookAt(DIAG_CAM[3], DIAG_CAM[4], DIAG_CAM[5]);
-      camera.rotation.z = 0;
+    } else {
+      camera.rotation.z += Math.sin(t * 0.6) * 0.005;
     }
     if (!RENDER_MODE) timeLabel.textContent = t.toFixed(1) + 's / ' + timing.total.toFixed(1) + 's';
   }
@@ -249,6 +249,8 @@ async function boot() {
     window.__seek = (t) => { seekTo(t); tickOnce(); };
     window.__scene = scene; // debug handle for offline diagnostics (z-fight checker)
     window.__roomDef = roomDef; // shot-camera list for the z-fight visibility test
+    window.__camera = camera; // debug handle for offline camera framing tools
+    window.__renderOnce = () => renderer.render(scene, camera); // same purpose
     tl.pause(0);
     tickOnce();
     window.__ready = true;

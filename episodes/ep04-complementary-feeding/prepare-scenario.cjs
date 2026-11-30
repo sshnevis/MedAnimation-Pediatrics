@@ -98,6 +98,7 @@ const lines = dialogue.map((match, i) => ({
 // --- per-line effect configs (content on lines; plan entries carry booleans) ---
 lines[9].feedingTray = { tray: true };
 lines[10].feedingTray = { bowls: true, fractions: [0.06, 0.24, 0.42, 0.6, 0.78] };
+lines[11].feedingTray = { eggPulse: true };
 lines[18].infantCard = { icon: '📅', title: '۳ تا ۵ روز فاصله', text: 'بین معرفی دو غذای جدید' };
 lines[23].methodsCard = {
   title: 'سه روش شروع غذای جامد',
@@ -112,7 +113,7 @@ lines[25].methodsCard = { highlight: 1 };
 lines[26].methodsCard = { highlight: 2, babySelfFeed: true };
 lines[27].methodsCard = { heldOpen: true }; // L28 keeps the card up
 lines[28].methodsCard = { heldOpen: true }; // L29 — card hides at this line's end
-lines[33].infantCard = { icon: '⚠️', title: 'خطر خفگی', text: 'آجیل کامل · انگور درسته · هویج خام · آب‌نبات' };
+lines[33].infantCard = { icon: '⚠️', title: 'خطر خفگی', text: 'آجیل کامل · انگور درسته · هویج خام · آب‌نبات', crossedOut: true };
 lines[36].forbiddenCard = {
   title: 'تا یک‌سالگی ممنوع',
   note: 'شیر گاو فقط برای پخت‌وپز اشکالی ندارد',
@@ -145,11 +146,11 @@ lines.push({
   endCard: { title: endText[0], items: endText.slice(1), fractions: [0.07, 0.21, 0.37, 0.52, 0.68, 0.83] },
 });
 
-// Hook background frame placeholder — recalculated from timing.json after the
-// first preview (teaching moment inside close-tray L11), like ep03's flow.
-const HOOK_FRAME = 330;
+// L11's close-tray teaching shot at 42% through its measured duration.
+// timing.json: 103.1s + 14.24s * 0.42 = 109.0808s; 30fps -> frame 3272.
+const HOOK_FRAME = 3272;
 const flagsOnLines = {
-  L10: ['feedingTray'], L11: ['feedingTray'], L19: ['infantCard'], L34: ['infantCard'],
+  L10: ['feedingTray'], L11: ['feedingTray'], L12: ['feedingTray'], L19: ['infantCard'], L34: ['infantCard'],
   L24: ['methodsCard'], L25: ['methodsCard'], L26: ['methodsCard'], L27: ['methodsCard'],
   L28: ['methodsCard'], L29: ['methodsCard'],
   L37: ['forbiddenCard'], L38: ['forbiddenCard'], L39: ['forbiddenCard'], L40: ['forbiddenCard'],

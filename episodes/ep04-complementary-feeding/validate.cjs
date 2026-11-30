@@ -43,7 +43,7 @@ const expectedShots = [
 assert.deepEqual(scenario.lines.slice(0, 48).map(l => l.camera), expectedShots);
 assert.equal(scenario.lines[48].camera, 'wide-final');
 const requiredFlags = {
-  L10: ['feedingTray'], L11: ['feedingTray'],
+  L10: ['feedingTray'], L11: ['feedingTray'], L12: ['feedingTray'],
   L19: ['infantCard'], L34: ['infantCard'],
   L24: ['methodsCard'], L25: ['methodsCard'], L26: ['methodsCard'],
   L27: ['methodsCard'], L28: ['methodsCard'], L29: ['methodsCard'],
@@ -75,6 +75,9 @@ assert.equal(timeline.stages[2].badge, 'قسمت بعد');
 assert.equal(scenario.lines[9].feedingTray.tray, true);
 assert.equal(scenario.lines[10].feedingTray.bowls, true);
 assert.equal(scenario.lines[10].feedingTray.fractions.length, 5);
+assert.equal(scenario.lines[11].feedingTray.eggPulse, true);
+assert.equal(scenario.lines[33].infantCard.crossedOut, true);
+assert.equal(scenario.hooks.intro.frame, 3272);
 const babyInitial = scenario.staging.initial.find(i => i.char === 'baby');
 assert.equal(babyInitial.pose, 'sit');
 assert.equal(babyInitial.parent, 'mother');

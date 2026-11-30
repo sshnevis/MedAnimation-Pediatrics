@@ -184,6 +184,11 @@ canvas#scene {
   font-weight: 700;
   font-size: clamp(18px, 3.8vmin, 30px);
 }
+.fx-card-inner.infant.crossed-out #infantText {
+  text-decoration: line-through;
+  text-decoration-color: #c62828;
+  text-decoration-thickness: 3px;
+}
 .fx-card-inner.dose {
   background: #fffdf6;
   border: 6px solid #35b0a8;

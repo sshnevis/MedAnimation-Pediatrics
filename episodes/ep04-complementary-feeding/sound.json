@@ -1,0 +1,269 @@
+{
+  "_comment": "Catalog-derived ep04 sound design. All cue times use measured main-timeline seconds and exclude the 0.5s intro hook. TTS stays at unity. See sound-report.json for source hashes and measured levels.",
+  "beds": [
+    {
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/clinic-murmur.wav",
+      "gain": 1.4,
+      "loop": true,
+      "start": 0,
+      "end": 501.22,
+      "fadeIn": 1,
+      "fadeOut": 1,
+      "room": "clinic"
+    }
+  ],
+  "hits": [
+    {
+      "at": 87.136,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/transition-whoosh.wav",
+      "gain": 1,
+      "line": "L09",
+      "fraction": 0.02,
+      "purpose": "scene transition",
+      "category": "whoosh"
+    },
+    {
+      "at": 94.67,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+      "gain": 1,
+      "line": "L10",
+      "fraction": 0.05,
+      "purpose": "feeding tray appears",
+      "category": "foley"
+    },
+    {
+      "at": 103.9544,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+      "gain": 1,
+      "line": "L11",
+      "fraction": 0.06,
+      "purpose": "labeled food bowl appears",
+      "category": "foley"
+    },
+    {
+      "at": 106.5176,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+      "gain": 1,
+      "line": "L11",
+      "fraction": 0.24,
+      "purpose": "labeled food bowl appears",
+      "category": "foley"
+    },
+    {
+      "at": 109.0808,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+      "gain": 1,
+      "line": "L11",
+      "fraction": 0.42,
+      "purpose": "labeled food bowl appears",
+      "category": "foley"
+    },
+    {
+      "at": 111.644,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+      "gain": 1,
+      "line": "L11",
+      "fraction": 0.6,
+      "purpose": "labeled food bowl appears",
+      "category": "foley"
+    },
+    {
+      "at": 114.2072,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/tray-pop.wav",
+      "gain": 1,
+      "line": "L11",
+      "fraction": 0.78,
+      "purpose": "labeled food bowl appears",
+      "category": "foley"
+    },
+    {
+      "at": 191.6888,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L19",
+      "fraction": 0.32,
+      "purpose": "new-food spacing card",
+      "category": "UI"
+    },
+    {
+      "at": 231.1896,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/transition-whoosh.wav",
+      "gain": 1,
+      "line": "L23",
+      "fraction": 0.02,
+      "purpose": "scene transition",
+      "category": "whoosh"
+    },
+    {
+      "at": 242.6268,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L24",
+      "fraction": 0.32,
+      "purpose": "feeding-methods card",
+      "category": "UI"
+    },
+    {
+      "at": 323.3956,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L34",
+      "fraction": 0.32,
+      "purpose": "choking-risk card",
+      "category": "UI"
+    },
+    {
+      "at": 347.118,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/transition-whoosh.wav",
+      "gain": 1,
+      "line": "L36",
+      "fraction": 0.02,
+      "purpose": "scene transition",
+      "category": "whoosh"
+    },
+    {
+      "at": 354.8,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+      "gain": 1,
+      "line": "L37",
+      "fraction": 0.1,
+      "purpose": "forbidden item crossed out",
+      "category": "UI"
+    },
+    {
+      "at": 356.72,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+      "gain": 1,
+      "line": "L37",
+      "fraction": 0.3,
+      "purpose": "forbidden item crossed out",
+      "category": "UI"
+    },
+    {
+      "at": 356.912,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L37",
+      "fraction": 0.32,
+      "purpose": "forbidden-food card",
+      "category": "UI"
+    },
+    {
+      "at": 357.488,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+      "gain": 1,
+      "line": "L37",
+      "fraction": 0.38,
+      "purpose": "forbidden item crossed out",
+      "category": "UI"
+    },
+    {
+      "at": 358.448,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+      "gain": 1,
+      "line": "L37",
+      "fraction": 0.48,
+      "purpose": "forbidden item crossed out",
+      "category": "UI"
+    },
+    {
+      "at": 359.792,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+      "gain": 1,
+      "line": "L37",
+      "fraction": 0.62,
+      "purpose": "forbidden item crossed out",
+      "category": "UI"
+    },
+    {
+      "at": 362,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/forbidden-stamp.wav",
+      "gain": 1,
+      "line": "L37",
+      "fraction": 0.85,
+      "purpose": "forbidden item crossed out",
+      "category": "UI"
+    },
+    {
+      "at": 394.0208,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/transition-whoosh.wav",
+      "gain": 1,
+      "line": "L41",
+      "fraction": 0.02,
+      "purpose": "scene transition",
+      "category": "whoosh"
+    },
+    {
+      "at": 459.83,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L48",
+      "fraction": 0.32,
+      "purpose": "growth timeline",
+      "category": "UI"
+    },
+    {
+      "at": 467.68,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L49",
+      "fraction": 0.07,
+      "purpose": "end-card bullet",
+      "category": "UI"
+    },
+    {
+      "at": 471.6,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L49",
+      "fraction": 0.21,
+      "purpose": "end-card bullet",
+      "category": "UI"
+    },
+    {
+      "at": 474.68,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L49",
+      "fraction": 0.32,
+      "purpose": "narrated end card",
+      "category": "UI"
+    },
+    {
+      "at": 476.08,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L49",
+      "fraction": 0.37,
+      "purpose": "end-card bullet",
+      "category": "UI"
+    },
+    {
+      "at": 480.28,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L49",
+      "fraction": 0.52,
+      "purpose": "end-card bullet",
+      "category": "UI"
+    },
+    {
+      "at": 484.76,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L49",
+      "fraction": 0.68,
+      "purpose": "end-card bullet",
+      "category": "UI"
+    },
+    {
+      "at": 488.96,
+      "file": "episodes/ep04-complementary-feeding/audio/sfx/card-click.wav",
+      "gain": 1,
+      "line": "L49",
+      "fraction": 0.83,
+      "purpose": "end-card bullet",
+      "category": "UI"
+    }
+  ]
+}

@@ -224,6 +224,12 @@ export function buildTimeline(ctx) {
       if (fg && cfg.bowls) {
         cfg.fractions.forEach((fr, i) => { if (bowls[i]) pop(tl, bowls[i], L.start + L.duration * fr, 1); });
       }
+      if (cfg.eggPulse && bowls[1]) {
+        const egg = bowls[1];
+        const at = L.start + L.duration * 0.3;
+        tl.to(egg.scale, { x: 1.14, y: 1.14, z: 1.14, duration: 0.2, ease: 'power2.out', overwrite: 'auto' }, at);
+        tl.to(egg.scale, { x: 1, y: 1, z: 1, duration: 0.28, ease: 'power2.inOut', overwrite: 'auto' }, at + 0.22);
+      }
     }
     if (p.methodsCard) {
       const cfg = lineById(p.id).methodsCard;

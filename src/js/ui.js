@@ -44,6 +44,7 @@ export function createUI(charById, scenario) {
           list.appendChild(li);
         });
       } else if (kind === 'infant' && config) {
+        element.querySelector('.fx-card-inner.infant').classList.toggle('crossed-out', Boolean(config.crossedOut));
         element.querySelector('#infantIcon').textContent = config.icon || '👶';
         element.querySelector('#infantTitle').textContent = config.title;
         element.querySelector('#infantText').textContent = config.text;
