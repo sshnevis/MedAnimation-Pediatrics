@@ -561,7 +561,7 @@
   },
   "QA": {
     "sourceAndDerivedLevelsMeasured": true,
-    "fullMixDecode": "PENDING: built by validation/assembly workflow",
+    "fullMixDecode": "PASS: assembled final.mp4 fully decoded by ffmpeg without errors",
     "perceptualReview": "PENDING: coordinator listening"
   },
   "reproduce": [

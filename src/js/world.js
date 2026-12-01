@@ -48,9 +48,9 @@ export function buildWorld(scene, roomDef, propsDef, marks = null) {
     // baseboards die into the door casing anyway.
   const doorL = R.door ? R.door.x - R.door.width / 2 - 1.2 : null;
   const doorR = R.door ? R.door.x + R.door.width / 2 + 1.2 : null;
-  const doorSpans = (full) => {
+  const doorSpans = (full, doorInset = 0) => {
     if (doorL === null) return [[-full / 2, full / 2]];
-    return [[-full / 2, doorL], [doorR, full / 2]];
+    return [[-full / 2, doorL - doorInset], [doorR + doorInset, full / 2]];
   };
   for (const [a, b] of doorSpans(W - 2.4)) {
     const trimB = boxMesh(b - a, 1.4, 1.5, P.wallTrim);
@@ -123,7 +123,7 @@ export function buildWorld(scene, roomDef, propsDef, marks = null) {
     // Keep the wainscot and cap rail clear of the doorway so neither hides
     // the bottom of the door panel.
     const backW = [];
-    for (const [a, b] of doorSpans(W - 1.2)) {
+    for (const [a, b] of doorSpans(W - 1.2, 0.4)) {
       const band = boxMesh(b - a, wh, 0.5, wc);
       band.position.set((a + b) / 2, wh / 2, -D / 2 + 0.95);
       band.castShadow = false;
@@ -163,7 +163,7 @@ export function buildWorld(scene, roomDef, propsDef, marks = null) {
     // thin cap rail on top of the band — proud of the band face, not flush
     if (R.wainscot.rail) {
       const railB = [];
-      for (const [a, b] of doorSpans(W - 1.2)) {
+      for (const [a, b] of doorSpans(W - 1.2, 0.4)) {
         const rail = boxMesh(b - a, 0.9, 0.8, R.wainscot.rail);
         rail.position.set((a + b) / 2, wh + 0.45, -D / 2 + 1.2); // front: -D/2+1.6
         rail.name = 'rail-back';

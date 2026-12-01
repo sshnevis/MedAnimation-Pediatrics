@@ -597,5 +597,309 @@
       "ttsSha256": "8f323386818f1c24b5d74121bbf910df97774bc28e97c843201f5569b48d91b3",
       "planTableDiffers": true
     }
-  ]
+  ],
+  "artifacts": {
+    "passed": true,
+    "audioFiles": 49,
+    "timingSources": "49/49 measured with ffprobe",
+    "subtitleCues": 133,
+    "decodeChecks": "49/49 decoded by ffmpeg without errors",
+    "totalSeconds": 501.22,
+    "durations": [
+      {
+        "id": "L01",
+        "duration": 10.64,
+        "source": "measured",
+        "cues": 3
+      },
+      {
+        "id": "L02",
+        "duration": 7.68,
+        "source": "measured",
+        "cues": 2
+      },
+      {
+        "id": "L03",
+        "duration": 4.32,
+        "source": "measured",
+        "cues": 2
+      },
+      {
+        "id": "L04",
+        "duration": 5.6,
+        "source": "measured",
+        "cues": 2
+      },
+      {
+        "id": "L05",
+        "duration": 15.92,
+        "source": "measured",
+        "cues": 5
+      },
+      {
+        "id": "L06",
+        "duration": 7.44,
+        "source": "measured",
+        "cues": 3
+      },
+      {
+        "id": "L07",
+        "duration": 18,
+        "source": "measured",
+        "cues": 5
+      },
+      {
+        "id": "L08",
+        "duration": 12.4,
+        "source": "measured",
+        "cues": 3
+      },
+      {
+        "id": "L09",
+        "duration": 6.8,
+        "source": "measured",
+        "cues": 2
+      },
+      {
+        "id": "L10",
+        "duration": 8.4,
+        "source": "measured",
+        "cues": 2
+      },
+      {
+        "id": "L11",
+        "duration": 14.24,
+        "source": "measured",
+        "cues": 4
+      },
+      {
+        "id": "L12",
+        "duration": 2.8,
+        "source": "measured",
+        "cues": 1
+      },
+      {
+        "id": "L13",
+        "duration": 21.68,
+        "source": "measured",
+        "cues": 6
+      },
+      {
+        "id": "L14",
+        "duration": 1.76,
+        "source": "measured",
+        "cues": 1
+      },
+      {
+        "id": "L15",
+        "duration": 15.44,
+        "source": "measured",
+        "cues": 4
+      },
+      {
+        "id": "L16",
+        "duration": 2.48,
+        "source": "measured",
+        "cues": 1
+      },
+      {
+        "id": "L17",
+        "duration": 19.92,
+        "source": "measured",
+        "cues": 5
+      },
+      {
+        "id": "L18",
+        "duration": 2.24,
+        "source": "measured",
+        "cues": 1
+      },
+      {
+        "id": "L19",
+        "duration": 13.84,
+        "source": "measured",
+        "cues": 4
+      },
+      {
+        "id": "L20",
+        "duration": 2.24,
+        "source": "measured",
+        "cues": 1
+      },
+      {
+        "id": "L21",
+        "duration": 10.56,
+        "source": "measured",
+        "cues": 3
+      },
+      {
+        "id": "L22",
+        "duration": 15.28,
+        "source": "measured",
+        "cues": 4
+      },
+      {
+        "id": "L23",
+        "duration": 10.48,
+        "source": "measured",
+        "cues": 3
+      },
+      {
+        "id": "L24",
+        "duration": 2.24,
+        "source": "measured",
+        "cues": 1
+      },
+      {
+        "id": "L25",
+        "duration": 7.6,
+        "source": "measured",
+        "cues": 2
+      },
+      {
+        "id": "L26",
+        "duration": 11.76,
+        "source": "measured",
+        "cues": 3
+      },
+      {
+        "id": "L27",
+        "duration": 10.56,
+        "source": "measured",
+        "cues": 3
+      },
+      {
+        "id": "L28",
+        "duration": 1.92,
+        "source": "measured",
+        "cues": 1
+      },
+      {
+        "id": "L29",
+        "duration": 14.64,
+        "source": "measured",
+        "cues": 4
+      },
+      {
+        "id": "L30",
+        "duration": 4.88,
+        "source": "measured",
+        "cues": 2
+      },
+      {
+        "id": "L31",
+        "duration": 6.08,
+        "source": "measured",
+        "cues": 2
+      },
+      {
+        "id": "L32",
+        "duration": 8.16,
+        "source": "measured",
+        "cues": 2
+      },
+      {
+        "id": "L33",
+        "duration": 4,
+        "source": "measured",
+        "cues": 1
+      },
+      {
+        "id": "L34",
+        "duration": 16.08,
+        "source": "measured",
+        "cues": 4
+      },
+      {
+        "id": "L35",
+        "duration": 11.76,
+        "source": "measured",
+        "cues": 3
+      },
+      {
+        "id": "L36",
+        "duration": 6.4,
+        "source": "measured",
+        "cues": 2
+      },
+      {
+        "id": "L37",
+        "duration": 9.6,
+        "source": "measured",
+        "cues": 3
+      },
+      {
+        "id": "L38",
+        "duration": 14.32,
+        "source": "measured",
+        "cues": 4
+      },
+      {
+        "id": "L39",
+        "duration": 3.76,
+        "source": "measured",
+        "cues": 1
+      },
+      {
+        "id": "L40",
+        "duration": 10.64,
+        "source": "measured",
+        "cues": 3
+      },
+      {
+        "id": "L41",
+        "duration": 3.04,
+        "source": "measured",
+        "cues": 1
+      },
+      {
+        "id": "L42",
+        "duration": 12.96,
+        "source": "measured",
+        "cues": 3
+      },
+      {
+        "id": "L43",
+        "duration": 2.56,
+        "source": "measured",
+        "cues": 1
+      },
+      {
+        "id": "L44",
+        "duration": 13.84,
+        "source": "measured",
+        "cues": 3
+      },
+      {
+        "id": "L45",
+        "duration": 9.04,
+        "source": "measured",
+        "cues": 2
+      },
+      {
+        "id": "L46",
+        "duration": 14.88,
+        "source": "measured",
+        "cues": 4
+      },
+      {
+        "id": "L47",
+        "duration": 3.84,
+        "source": "measured",
+        "cues": 2
+      },
+      {
+        "id": "L48",
+        "duration": 8,
+        "source": "measured",
+        "cues": 3
+      },
+      {
+        "id": "L49",
+        "duration": 28,
+        "source": "measured",
+        "cues": 6
+      }
+    ]
+  }
 }
